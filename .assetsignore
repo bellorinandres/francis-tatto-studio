@@ -7,6 +7,5 @@
 node_modules
 docs
 wrangler.jsonc
-vercel.json
 README.md
 CLAUDE.md
