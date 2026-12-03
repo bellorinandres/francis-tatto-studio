@@ -35,4 +35,4 @@ npx serve .
 
 ## Deploy
 
-Hospedado no Cloudflare.
+Push para `main` faz deploy automático no Cloudflare (Workers, `wrangler.jsonc`).

@@ -8,7 +8,7 @@ Sitio estático del estudio de tatuajes de Francis en Curitiba (francistattoo.co
 
 ## Trabajo
 - Vista previa local: `npx serve .`
-- El sitio está en Cloudflare, ya no en Vercel. No hacer push ni desplegar sin que Andres lo pida.
+- Un push a `main` despliega solo en Cloudflare (Worker `francistattoo`, `wrangler.jsonc`). Lo que no deba publicarse va en `.assetsignore`. No hacer push ni desplegar sin que Andres lo pida.
 - Al agregar o quitar una página del blog, actualizar `sitemap.xml` y el índice del blog (`blog/index.html`, `es/blog/`).
 
 ## Restricciones
