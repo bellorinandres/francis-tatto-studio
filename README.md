@@ -1,6 +1,6 @@
 # Francis Tattoo Studio
 
-Site oficial do estúdio Francis Tattoo — tatuagens fine line, botânico, blackwork e cover-up em Curitiba, Brasil.
+Site oficial do estúdio Francis Tattoo — tatuagens fine line, botânico e blackwork em Curitiba, Brasil.
 
 🔗 [francistattoo.com.br](https://francistattoo.com.br/)
 
@@ -11,7 +11,7 @@ Landing page + blog bilíngue (PT/ES) focado em conversão via WhatsApp e SEO lo
 ## Stack
 
 - HTML / CSS / JS puro — sem framework, sem build step
-- Deploy na [Vercel](https://vercel.com)
+- Deploy no [Cloudflare](https://cloudflare.com)
 - Conteúdo bilíngue: `/` (PT) e `/es` (ES)
 
 ## Estrutura
@@ -23,7 +23,8 @@ Landing page + blog bilíngue (PT/ES) focado em conversão via WhatsApp e SEO lo
 ├── blog/                # posts em português
 ├── es/                  # versão em espanhol
 ├── sitemap.xml
-└── vercel.json
+├── _headers
+└── _redirects
 ```
 
 ## Rodando localmente
@@ -34,4 +35,4 @@ npx serve .
 
 ## Deploy
 
-Push para `main` faz deploy automático via Vercel (integração Git).
+Hospedado no Cloudflare.
