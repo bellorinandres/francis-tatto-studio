@@ -1,0 +1,16 @@
+# Francis Tattoo Studio
+
+Sitio estático del estudio de tatuajes de Francis en Curitiba (francistattoo.com.br): landing y blog bilingüe. HTML, CSS y JS puros, sin framework ni paso de build. Detalle de estructura en `README.md`.
+
+## Idioma
+- Con Andres: español.
+- Contenido del sitio: portugués de Brasil en la raíz y `blog/`, español en `es/`. Una página nueva o un cambio de texto se hace en ambas versiones.
+
+## Trabajo
+- Vista previa local: `npx serve .`
+- El sitio está en Cloudflare, ya no en Vercel. No hacer push ni desplegar sin que Andres lo pida.
+- Al agregar o quitar una página del blog, actualizar `sitemap.xml` y el índice del blog (`blog/index.html`, `es/blog/`).
+
+## Restricciones
+- `_headers` define una Content-Security-Policy estricta (`style-src 'self'`, `script-src` solo propio y Google Tag Manager). No usar estilos ni scripts en línea: van en `styles.css` y `script.js`. Un origen externo nuevo exige actualizar la política en `_headers`.
+- Los archivos de `assets/` se sirven con caché inmutable de un año: para reemplazar una imagen, usar un nombre de archivo nuevo.
