@@ -340,7 +340,7 @@ figure { margin: 0; }
 }
 
 .agenda-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 42px clamp(24px, 5vw, 84px); align-items: start;
 }
 .agenda-lead {
@@ -475,7 +475,7 @@ figure { margin: 0; }
 .area-map .zona.on:hover { fill: color-mix(in srgb, var(--color-accent) 50%, var(--color-bg)); }
 .area-map .zona.sel, .area-map .zona.sel:hover { fill: var(--color-accent-text); }
 .area-map text { font-size: 9px; text-anchor: middle; fill: var(--color-text); stroke: var(--color-bg); stroke-width: 3px; paint-order: stroke; pointer-events: none; }
-.area-credit { margin: 6px 0 0; font-size: 12px; opacity: .7; }
+.area-credit { margin: 6px 0 0; font-size: 12px; }
 @media (prefers-reduced-motion: no-preference) {
   .area-map .zona { transition: fill .6s; }
   .area-map:not(.seen) .zona.on { fill: var(--color-surface); }
@@ -502,21 +502,20 @@ figure { margin: 0; }
   #fr-bairro option:checked { color: var(--color-accent-text); font-weight: 600; }
   #fr-bairro option::checkmark { order: 1; margin-left: auto; }
 }
-.not-found { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 
 /* Desplazamiento suave (la cabecera fija no tapa el destino) y barra fina dorada */
 html { scroll-padding-top: 66px; scrollbar-width: thin; scrollbar-color: var(--color-accent) var(--color-bg); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 /* 404 */
-.not-found { min-height: calc(100vh - 66px); align-items: center; justify-content: center; text-align: center; gap: 12px; padding-block: 48px; }
-.not-found .nf-code { margin: 0; font-family: var(--font-heading); font-size: clamp(96px, 22vw, 200px); line-height: 1; color: var(--color-accent); }
+.not-found { flex: 1; width: 100%; align-items: center; justify-content: center; text-align: center; gap: 12px; padding-block: 24px; }
+.not-found .nf-code { margin: 0; font-family: var(--font-heading); font-size: clamp(80px, min(22vw, 22vh), 200px); line-height: 1; color: var(--color-accent); }
 .not-found .nf-wave { width: min(240px, 60vw); height: 28px; fill: none; stroke: var(--color-accent); stroke-width: 2.5; stroke-linecap: round; }
 .not-found p { max-width: 44ch; margin: 0; }
 .not-found .nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: none; margin-top: 20px; }
 .not-found .nf-lang { margin-top: 20px; font-size: 14px; }
 @media (prefers-reduced-motion: no-preference) { .not-found .nf-wave { animation: ink 1.8s .3s cubic-bezier(.65,0,.35,1) backwards; } }
-.page:has(> .not-found) { padding-bottom: 0; }
+.page:has(> .not-found) { padding-bottom: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 
 /* Celular: un solo botón para agendar (la barra de abajo) */
 @media (max-width: 680px) {
@@ -526,3 +525,4 @@ html { scroll-padding-top: 66px; scrollbar-width: thin; scrollbar-color: var(--c
   .mobile-cta .btn.btn-primary { min-height: 46px; font-size: 17px; background-color: var(--color-accent-text); border-color: var(--color-accent-text); color: var(--color-bg); }
 }
 @media (prefers-reduced-motion: reduce) { .mobile-cta { transition: none; } }
+#agenda .agenda-grid > * { min-width: 0; }

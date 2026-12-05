@@ -137,6 +137,7 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'zoom';
   const big = document.createElement('img');
+  big.alt = '';
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'zoom-close';
