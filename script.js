@@ -112,7 +112,7 @@
   const next = () => {
     if (i === letters.length) return h1.classList.remove('typing'); // ahora entra la ola
     letters[i++].classList.remove('type-wait');
-    setTimeout(next, 55);
+    setTimeout(next, 28);
   };
   next();
 })();
