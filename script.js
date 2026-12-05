@@ -73,6 +73,8 @@
     const linhas = [T.greeting];
     if (ideia) linhas.push(T.idea + ': ' + ideia);
     if (local) linhas.push(T.place + ': ' + local);
+    const bairro = document.getElementById('fr-bairro')?.value;
+    if (bairro) linhas.push((isES ? 'Barrio' : 'Bairro') + ': ' + bairro);
     if (tamanho) linhas.push(T.size + ': ' + tamanho + ' ' + T.unit);
     if (referencia) linhas.push(T.refs + ': ' + referencia);
     if (primeira !== null) linhas.push(T.first + ': ' + (primeira ? T.yes : T.no));
@@ -82,4 +84,153 @@
     window.open(whatsappUrl + '?text=' + encodeURIComponent(mensagem), '_blank');
   });
   }
+})();
+
+// Título del hero que se escribe letra por letra. Las letras ya ocupan su sitio (solo opacidad): nada se mueve.
+(() => {
+  const h1 = document.querySelector('.hero-title');
+  if (!h1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+  const walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) if (!walker.currentNode.parentElement.closest('svg')) nodes.push(walker.currentNode);
+  const letters = [];
+  for (const node of nodes) {
+    // sin los saltos y sangrías del HTML
+    if (!node.textContent.trim() && node.textContent.includes('\n')) continue;
+    node.replaceWith(...[...node.textContent].map((c) => {
+      const s = document.createElement('span');
+      s.textContent = c;
+      s.className = 'type-wait';
+      s.setAttribute('aria-hidden', 'true');
+      letters.push(s);
+      return s;
+    }));
+  }
+  h1.classList.add('typing');
+  let i = 0;
+  const next = () => {
+    if (i === letters.length) return h1.classList.remove('typing'); // ahora entra la ola
+    letters[i++].classList.remove('type-wait');
+    setTimeout(next, 55);
+  };
+  next();
+})();
+
+// Portafolio: ampliar la foto al tocar y botón de WhatsApp con mensaje listo
+(() => {
+  const es = document.documentElement.lang.toLowerCase().startsWith('es');
+  const cta = document.getElementById('whatsapp-link-portfolio');
+  if (cta) {
+    // mismo número que CONFIG.whatsapp: se toma del enlace ya armado arriba
+    const base = document.getElementById('whatsapp-link-float');
+    if (base) cta.href = base.href.split('?')[0] + '?text=' + encodeURIComponent(es
+      ? '¡Hola, Francis! Vi tu portafolio en la web y quiero algo así.'
+      : 'Oi, Francis! Vi seu portfólio no site e quero algo assim.');
+    cta.addEventListener('click', () => {
+      if (typeof gtag === 'function') gtag('event', 'whatsapp_click', { link_location: 'portfolio', language: es ? 'es' : 'pt' });
+    });
+  }
+
+  const photos = document.querySelectorAll('.plate-portfolio img');
+  if (!photos.length || typeof HTMLDialogElement !== 'function') return;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'zoom';
+  const big = document.createElement('img');
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'zoom-close';
+  close.textContent = '×';
+  close.setAttribute('aria-label', es ? 'Cerrar' : 'Fechar');
+  dialog.append(close, big);
+  document.body.append(dialog);
+  dialog.addEventListener('click', () => dialog.close()); // tocar en cualquier lugar cierra
+
+  photos.forEach((img) => {
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'zoom-open';
+    open.setAttribute('aria-label', 'Ampliar: ' + img.alt);
+    img.replaceWith(open);
+    open.append(img);
+    open.addEventListener('click', () => {
+      big.src = img.src;
+      big.alt = img.alt;
+      dialog.showModal();
+    });
+  });
+})();
+
+// Estilos: cada botón abre WhatsApp con el estilo ya escrito
+(() => {
+  const es = document.documentElement.lang.toLowerCase().startsWith('es');
+  const base = document.getElementById('whatsapp-link-float');
+  if (!base) return;
+  document.querySelectorAll('.style-link').forEach((a) => {
+    const style = a.dataset.style;
+    a.href = base.href.split('?')[0] + '?text=' + encodeURIComponent(es
+      ? `¡Hola, Francis! Vi la web y quiero un tatuaje en estilo ${style}.`
+      : `Oi, Francis! Vi o site e quero uma tatuagem no estilo ${style}.`);
+    a.addEventListener('click', () => {
+      if (typeof gtag === 'function') gtag('event', 'whatsapp_click', { link_location: 'estilo_' + style, language: es ? 'es' : 'pt' });
+    });
+  });
+})();
+
+// Mapa de zonas de atención (mapa.svg, límites de OpenStreetMap)
+(() => {
+  const box = document.getElementById('area-map');
+  const select = document.getElementById('fr-bairro');
+  const status = document.getElementById('area-status');
+  if (!box || !select) return;
+  const es = document.documentElement.lang.toLowerCase().startsWith('es');
+  const mark = () => {
+    const n = select.value;
+    box.querySelectorAll('.zona').forEach((z) => z.classList.toggle('sel', z.classList.contains('on') && z.dataset.nome === n));
+    const other = n === (es ? 'Otro barrio' : 'Outro bairro');
+    status.textContent = !n ? '' : other
+      ? (es ? 'Escríbeme y vemos si llego hasta allí.' : 'Me chama e vemos se chego até aí.')
+      : (es ? `Sí, atiendo en ${n}.` : `Sim, atendo em ${n}.`);
+  };
+  select.addEventListener('change', mark);
+  fetch('/mapa.svg').then((r) => r.ok ? r.text() : Promise.reject()).then((svg) => {
+    box.append(new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement);
+    box.querySelectorAll('.zona.on').forEach((z) => z.addEventListener('click', () => {
+      select.value = z.dataset.nome;
+      mark();
+    }));
+    mark();
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { box.classList.add('seen'); o.disconnect(); } }, { threshold: 0.3 }).observe(box);
+  }).catch(() => box.remove());
+})();
+
+// Barra de WhatsApp en celular: abre el chat con mensaje listo y aparece después del botón del título
+(() => {
+  const es = document.documentElement.lang.toLowerCase().startsWith('es');
+  const a = document.getElementById('whatsapp-link-bar');
+  const base = document.getElementById('whatsapp-link-float');
+  if (!a) return;
+  if (base) {
+    a.href = base.href.split('?')[0] + '?text=' + encodeURIComponent(es
+      ? '¡Hola, Francis! Vengo desde la web y quería reservar un tatuaje.'
+      : 'Oi, Francis! Vim pelo site e queria agendar uma tatuagem.');
+    a.addEventListener('click', () => {
+      if (typeof gtag === 'function') gtag('event', 'whatsapp_click', { link_location: 'barra', language: es ? 'es' : 'pt' });
+    });
+  }
+  // se oculta mientras se ve otro botón de envío: el del título o el formulario
+  const hero = document.querySelector('.hero-actions');
+  const form = document.getElementById('agenda-form');
+  if (!hero) return;
+  let atTop = true;
+  let inForm = false;
+  const watch = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.target === hero) atTop = e.isIntersecting || e.boundingClientRect.top > 0;
+      else inForm = e.isIntersecting;
+    });
+    a.parentElement.classList.toggle('hide', atTop || inForm);
+  });
+  watch.observe(hero);
+  if (form) watch.observe(form);
 })();

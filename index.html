@@ -79,6 +79,7 @@
   "@type": "FAQPage",
   "inLanguage": "pt-BR",
   "mainEntity": [
+    {"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "Como referência: peças pequenas (até 5 cm) ficam entre R$ 80 e R$ 120, e médias (5 a 15 cm) entre R$ 120 e R$ 180. Peças maiores são orçadas sob consulta, e fora dos bairros centrais há taxa de deslocamento de R$ 60. O valor é fechado antes da sessão."}},
     {
       "@type": "Question",
       "name": "Dói?",
@@ -128,7 +129,7 @@
 <div class="page">
 
   <nav class="nav">
-    <span class="nav-brand">Francis Tattoo</span>
+    <a class="nav-brand" href="/">Francis Tattoo</a>
     <span class="nav-lang">
       <a href="/" aria-current="page">PT</a>
       <span aria-hidden="true">/</span>
@@ -154,7 +155,7 @@
       <p class="kicker">Tatuagem em domicílio · Curitiba</p>
       <h1 class="hero-title">
         <span>Tatuagens fine line, blackwork e botânico</span>
-        <span>em Curitiba, no seu tempo.</span>
+        <span>em Curitiba, <span class="ink-wave">no seu tempo.<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 6C18 0 30 10 50 5S82 1 99 5" /></svg></span></span>
       </h1>
       <p class="hero-lead">Sou a Francis. Atendo em domicílio, com todo o material esterilizado levado por mim, em um ambiente tranquilo — o seu. Conversamos a ideia com calma antes de qualquer agulha tocar a pele.</p>
       <div class="hero-actions">
@@ -195,7 +196,7 @@
         <figure class="plate plate-portfolio"><img class="plate-img" src="/assets/trabalho-2.webp" width="800" height="600" loading="lazy" decoding="async" alt="Tatuagem botânica delicada em preto, estilo fineline, feita em Curitiba"></figure>
         <figure class="plate plate-portfolio"><img class="plate-img" src="/assets/trabalho-3.webp" width="800" height="600" loading="lazy" decoding="async" alt="Blackwork de traço fino cicatrizado, trabalho da Francis Tattoo em Curitiba"></figure>
       </div>
-      <p class="caption-note">Mais trabalhos no <a id="tiktok-link" href="#" target="_blank" rel="noopener">TikTok</a>.</p>
+      <div class="portfolio-cta"><a id="whatsapp-link-portfolio" class="btn btn-primary" href="#agenda" target="_blank" rel="noopener">Quero algo assim</a><p class="caption-note">Mais trabalhos no <a id="tiktok-link" href="#" target="_blank" rel="noopener">TikTok</a>.</p></div>
     </section>
 
     <hr class="hr">
@@ -205,19 +206,19 @@
       <h2 class="section-title mb-lg">Estilos de tatuagem</h2>
       <div class="styles-grid">
         <div class="card">
-          <p class="card-kicker">01</p>
           <h3 class="card-title">Fineline</h3>
           <p class="card-body">Traço fino e contínuo, sem sombra pesada. Bom para peças pequenas, escritas e desenhos delicados que envelhecem com discrição.</p>
+          <a class="btn btn-primary style-link" data-style="fineline" href="#agenda" target="_blank" rel="noopener">Quero em fineline</a>
         </div>
         <div class="card">
-          <p class="card-kicker">02</p>
           <h3 class="card-title">Blackwork</h3>
           <p class="card-body">Preto sólido e formas cheias. Contraste forte que se mantém legível anos depois, em peças médias e grandes.</p>
+          <a class="btn btn-primary style-link" data-style="blackwork" href="#agenda" target="_blank" rel="noopener">Quero em blackwork</a>
         </div>
         <div class="card">
-          <p class="card-kicker">03</p>
           <h3 class="card-title">Botânico e floral</h3>
           <p class="card-body">Folhas, ramos e flores desenhados para acompanhar a curva do corpo. Pode vir em fineline ou com preenchimento.</p>
+          <a class="btn btn-primary style-link" data-style="botânico" href="#agenda" target="_blank" rel="noopener">Quero algo botânico</a>
         </div>
       </div>
     </section>
@@ -249,9 +250,12 @@
           <p class="care-title">Nas primeiras semanas</p>
           <p class="copy-muted">Sem sol direto, piscina, mar, sauna e academia pesada. Depois de cicatrizado, protetor solar é o que mantém o traço firme.</p>
         </div>
+      </div>
+      <p class="care-guide"><a href="/blog/guia-de-cicatrizacao/">Ler o guia completo de cicatrização</a></p>
+      <div class="care-help">
         <div>
-          <p class="care-title">Qualquer dúvida</p>
-          <p class="copy-muted">Me manda mensagem, mesmo depois do atendimento. Vermelhidão forte, calor ou dor crescente merecem uma foto no WhatsApp.</p>
+          <p class="care-title">Atenção</p>
+          <p class="copy-muted">Para meus clientes ou qualquer pessoa que tenha feito uma tatuagem: se a pele estiver vermelha, recomendo procurar um dermatologista ou um médico.</p>
         </div>
       </div>
     </section>
@@ -264,54 +268,56 @@
       <div class="blog-grid">
         <a class="card" href="/blog/primeira-tatuagem/">
           <p class="card-kicker">Primeira vez</p>
-          <h3 class="card-title">Sua primeira tatuagem? Guia direto ao ponto para ir sem medo</h3>
+          <h3 class="card-title">Sua primeira tatuagem sem medo</h3>
           <p class="card-body">Dor, preparação, o passo a passo no estúdio e os cuidados depois da sessão.</p>
-        </a>
-        <a class="card" href="/blog/preparacao-antes-da-tatuagem/">
-          <p class="card-kicker">Antes da sessão</p>
-          <h3 class="card-title">Como preparar seu corpo e sua pele ANTES da sua sessão de tatuagem</h3>
-          <p class="card-body">Hidratação, alimentação, o que evitar e o que levar na mochila.</p>
-        </a>
-        <a class="card" href="/blog/biosseguranca-no-estudio/">
-          <p class="card-kicker">Bastidores</p>
-          <h3 class="card-title">Biossegurança no estúdio de tatuagem: o que você deve exigir como cliente</h3>
-          <p class="card-body">Barreiras descartáveis, agulhas lacradas, descarte correto e assepsia entre clientes.</p>
-        </a>
-        <a class="card" href="/blog/guia-de-cicatrizacao/">
-          <p class="card-kicker">Aftercare</p>
-          <h3 class="card-title">Guia completo de cicatrização: o passo a passo para sua tatuagem sarar perfeita</h3>
-          <p class="card-body">Retirada do curativo, lavagem, hidratação e o que é proibido nas primeiras semanas.</p>
+          <span class="card-more">Ler guia →</span>
         </a>
         <a class="card" href="/blog/precos-tatuagem-fine-line-curitiba/">
           <p class="card-kicker">Preços</p>
-          <h3 class="card-title">Quanto custa uma tatuagem fine line em Curitiba?</h3>
+          <h3 class="card-title">Quanto custa uma fine line?</h3>
           <p class="card-body">Faixas de valor aproximadas e o que influencia o preço antes de pedir seu orçamento.</p>
+          <span class="card-more">Ler guia →</span>
+        </a>
+        <a class="card" href="/blog/guia-de-cicatrizacao/">
+          <p class="card-kicker">Aftercare</p>
+          <h3 class="card-title">Como cicatrizar bem</h3>
+          <p class="card-body">Retirada do curativo, lavagem, hidratação e o que é proibido nas primeiras semanas.</p>
+          <span class="card-more">Ler guia →</span>
         </a>
       </div>
+      <p class="blog-all"><a class="btn btn-primary" href="/blog/">Ver todos os guias</a></p>
     </section>
 
     <hr class="hr">
 
     <section id="faq" class="section">
+      <div class="faq-grid">
+      <div>
       <p class="kicker">Dúvidas frequentes</p>
-      <h2 class="section-title mb-lg">Antes de agendar</h2>
+      <h2 class="section-title">Antes de agendar</h2>
+      </div>
       <div class="faq-list">
-        <details class="faq-item">
+        <details class="faq-item" name="faq">
           <summary class="faq-q">Dói?</summary>
           <p class="faq-a">Dói, mas menos do que a maioria imagina. O fine line usa agulha fina e traço leve, então costuma ser mais tranquilo que sombreado ou preenchimento. Zonas com mais osso ou pele fina — costela, pé, mão — incomodam mais; antebraço, panturrilha e coxa são mais suaves. A gente conversa durante a sessão e faz pausas sempre que precisar.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item" name="faq">
+          <summary class="faq-q">Quanto custa?</summary>
+          <p class="faq-a">Como referência: peças pequenas (até 5 cm) ficam entre R$ 80 e R$ 120, e médias (5 a 15 cm) entre R$ 120 e R$ 180. Peças maiores são orçadas sob consulta, e fora dos bairros centrais há taxa de deslocamento de R$ 60. O valor é fechado antes da sessão. <a href="/blog/precos-tatuagem-fine-line-curitiba/">Ver o guia de preços</a>.</p>
+        </details>
+        <details class="faq-item" name="faq">
           <summary class="faq-q">É higiênico tatuar em domicílio?</summary>
           <p class="faq-a">Sim. Levo maca, filme e todo o material descartável lacrado, aberto na sua frente. Agulhas e biqueiras são de uso único e vão para um coletor próprio. Higienizo a área antes de começar e deixo tudo como estava ao final.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item" name="faq">
           <summary class="faq-q">A partir de que idade? Preciso levar algo?</summary>
           <p class="faq-a">Só tatuo maiores de 18 anos, com documento com foto. Vá alimentada, sem álcool nas últimas 24 horas e com uma roupa confortável que dê acesso fácil ao local da tatuagem. Se você usa algum medicamento contínuo ou tem alguma condição de saúde, me avise antes.</p>
         </details>
-        <details class="faq-item">
+        <details class="faq-item" name="faq">
           <summary class="faq-q">Quanto dura uma sessão? Quantas vou precisar?</summary>
           <p class="faq-a">Peças pequenas de fine line saem em 1 a 2 horas. Trabalhos médios ficam entre 3 e 5 horas. Acima disso, ou em áreas mais sensíveis, dividimos em mais de uma sessão para a pele descansar e o traço cicatrizar melhor. Passo a estimativa junto com o orçamento.</p>
         </details>
+      </div>
       </div>
     </section>
 
@@ -324,8 +330,17 @@
           <h2 class="section-title">Conte a sua ideia</h2>
           <p class="agenda-lead">Preencha o que souber e o botão abre o WhatsApp com a mensagem já escrita. Respondo com o orçamento e as datas disponíveis.</p>
           <p class="caption-note">WhatsApp <a id="whatsapp-link" href="#" target="_blank" rel="noopener">41 99900-6265</a><br>Atendimento em domicílio · Curitiba e região</p>
+          <div class="area">
+            <div class="area-map" id="area-map" aria-label="Mapa das áreas de atendimento"></div>
+            <p class="area-credit">Mapa de teste: áreas a confirmar. © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+          </div>
         </div>
         <form id="agenda-form" class="agenda-form">
+          <div class="field">
+              <label for="fr-bairro">Qual é o seu bairro?</label>
+              <select class="input" id="fr-bairro"><option value="">Escolha o seu bairro</option><option>Água Verde</option><option>Batel</option><option>Bigorrilho</option><option>Bom Retiro</option><option>Butiatuvinha</option><option>Campina do Siqueira</option><option>Campo Comprido</option><option>Cascatinha</option><option>Centro</option><option>Fazendinha</option><option>Lamenha Pequena</option><option>Mercês</option><option>Mossunguê</option><option>Orleans</option><option>Pilarzinho</option><option>Riviera</option><option>Santa Felicidade</option><option>Santo Inácio</option><option>São Braz</option><option>São Francisco</option><option>São João</option><option>Vista Alegre</option><option>Outro bairro</option></select>
+            </div>
+            <p class="area-status" id="area-status" aria-live="polite"></p>
           <div class="field">
             <label for="fr-ideia">A ideia da tatuagem</label>
             <input class="input" id="fr-ideia" type="text" placeholder="Um ramo de arruda, fineline">
@@ -342,7 +357,7 @@
           </div>
           <div class="field">
             <label for="fr-ref">Referências (link ou descrição)</label>
-            <input class="input" id="fr-ref" type="text" placeholder="Link do Pinterest, print, foto">
+            <input class="input" id="fr-ref" type="text" placeholder="Link do Pinterest ou uma descrição">
           </div>
           <div class="field">
             <label>É a sua primeira tatuagem?</label>
@@ -352,6 +367,7 @@
             </div>
           </div>
           <button type="submit" class="btn btn-primary btn-block">Enviar no WhatsApp</button>
+          <p class="form-hint">Se tiver fotos de referência, envie direto na conversa.</p>
         </form>
       </div>
     </section>
@@ -381,7 +397,7 @@
 </a>
 
 <div class="mobile-cta">
-  <a class="btn btn-primary btn-block" href="#agenda">Agendar pelo WhatsApp</a>
+  <a class="btn btn-primary btn-block" id="whatsapp-link-bar" href="#agenda" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
 </div>
 
 <script defer src="/script.js"></script>
