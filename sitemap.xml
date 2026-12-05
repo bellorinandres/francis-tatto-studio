@@ -127,4 +127,22 @@
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
+  <url>
+    <loc>https://francistattoo.com.br/privacidade/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://francistattoo.com.br/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://francistattoo.com.br/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://francistattoo.com.br/privacidade/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://francistattoo.com.br/es/privacidad/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-br" href="https://francistattoo.com.br/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://francistattoo.com.br/es/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://francistattoo.com.br/privacidade/"/>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
 </urlset>
