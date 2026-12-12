@@ -144,6 +144,15 @@
   close.textContent = '×';
   close.setAttribute('aria-label', es ? 'Cerrar' : 'Fechar');
   dialog.append(close, big);
+  let zcta = null; // en la promo, el desenho ampliado trae su botón de reserva
+  if (document.querySelector('.promo-grid')) {
+    dialog.classList.add('zoom-promo');
+    zcta = document.createElement('a');
+    zcta.className = 'zoom-cta';
+    zcta.target = '_blank';
+    zcta.rel = 'noopener';
+    dialog.append(zcta);
+  }
   document.body.append(dialog);
   dialog.addEventListener('click', () => dialog.close()); // tocar en cualquier lugar cierra
 
@@ -156,6 +165,15 @@
     open.append(img);
     open.addEventListener('click', () => {
       if (img.closest('.promo-item') && typeof gtag === 'function') gtag('event', 'promo_design', { design: (img.src.match(/tatuagem-(\d+)/) || [])[1], language: es ? 'es' : 'pt' });
+      if (zcta) {
+        const n = (img.src.match(/tatuagem-(\d+)/) || [])[1];
+        const wa = document.getElementById('whatsapp-link-float');
+        zcta.textContent = (es ? 'Lo quiero' : 'Quero este') + ' · Nº ' + n;
+        if (wa) zcta.href = wa.href.split('?')[0] + '?text=' + encodeURIComponent(es
+          ? `¡Hola, Francis! Vi la promo de lanzamiento (tatuaje de hasta 5 cm por R$64) y quiero el diseño nº ${n}.`
+          : `Oi, Francis! Vi a promo de lançamento (tatuagem até 5 cm por R$64) e quero o desenho nº ${n}.`);
+        zcta.onclick = () => { if (typeof gtag === 'function') gtag('event', 'whatsapp_click', { link_location: 'promo_desenho', design: n, language: es ? 'es' : 'pt' }); };
+      }
       big.src = img.src;
       big.alt = img.alt;
       dialog.showModal();
@@ -311,4 +329,31 @@
   if (!ended || Date.now() < Date.parse('2027-01-01T00:00:00-03:00')) return;
   ended.hidden = false;
   document.body.classList.add('promo-expired');
+})();
+
+// Promo: el precio baja de 80 a 64 y los bloques aparecen al hacer scroll (no con movimiento reducido)
+(() => {
+  const hero = document.querySelector('.promo-hero');
+  if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const num = hero.querySelector('.promo-count');
+  const from = 80, to = 64, dur = 1100, start = performance.now() + 650;
+  const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  num.textContent = from;
+  const tick = (now) => {
+    const x = Math.min(Math.max((now - start) / dur, 0), 1);
+    num.textContent = Math.round(from - (from - to) * ease(x));
+    if (x < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  const items = [...document.querySelectorAll('[data-reveal], .promo-item')];
+  items.forEach((el, i) => {
+    el.setAttribute('data-reveal', '');
+    if (el.classList.contains('promo-item')) el.style.setProperty('--d', (i % 6) * 0.06 + 's');
+  });
+  document.querySelectorAll('.steps li').forEach((li, i) => li.style.setProperty('--d', i * 0.15 + 's'));
+  document.documentElement.classList.add('reveal-on');
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+  items.forEach((el) => io.observe(el));
 })();
