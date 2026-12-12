@@ -526,3 +526,49 @@ html { scroll-padding-top: 66px; scrollbar-width: thin; scrollbar-color: var(--c
 }
 @media (prefers-reduced-motion: reduce) { .mobile-cta { transition: none; } }
 #agenda .agenda-grid > * { min-width: 0; }
+
+/* Promo de lanzamiento (/promocao/, /es/promocion/) */
+.promo-offer { padding: 36px 0 48px; }
+.promo-offer p { margin: 0; }
+.promo-old { font-size: 18px; text-decoration: line-through; color: color-mix(in srgb, var(--color-text) 62%, transparent); }
+.promo-new { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: clamp(56px, 12vw, 88px); line-height: 1; color: var(--color-accent-text); }
+.promo-off { margin-top: var(--space-2) !important; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-text); margin-bottom: var(--space-4) !important; }
+.promo-sinal { margin-bottom: var(--space-6) !important; }
+.promo-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px 16px; }
+.promo-grid .plate-portfolio { aspect-ratio: 1; background: #fff; }
+.promo-grid .plate-img { object-fit: contain; padding: 12px; background: #fff; }
+.promo-num { margin: var(--space-1) 0 0; font-size: 13px; line-height: 20px; text-align: center; color: var(--color-accent-text); }
+.promo-own { margin-top: 48px; padding: var(--space-6); border: 1px solid var(--color-divider); background: var(--color-surface); max-width: 62ch; }
+.promo-own h3 { font-size: 26px; font-weight: 400; margin-bottom: var(--space-2); }
+
+/* Banner de la promo en la home */
+.promo-bar { position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 24px; background: var(--color-accent); color: var(--color-text); padding: 14px 52px 14px 20px; }
+.promo-bar p { margin: 0; }
+.promo-bar-text { display: flex; align-items: center; gap: 8px 20px; text-align: left; }
+.promo-bar-price { font-family: var(--font-heading); font-weight: 700; font-size: 40px; line-height: 1; }
+.promo-bar-old { font-size: 22px; font-weight: 700; text-decoration: line-through; text-decoration-thickness: 2px; margin-right: 4px; }
+.promo-bar-info { font-size: 14px; line-height: 20px; }
+.promo-bar-btn {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 22px; border-radius: var(--radius-md);
+  background: var(--color-text); color: var(--color-bg); text-decoration: none;
+  font-family: var(--font-heading); font-weight: 700; font-size: 17px;
+}
+.promo-bar-btn:hover { color: var(--color-bg); background: var(--color-neutral-800); }
+.promo-bar-btn:focus-visible { outline-color: var(--color-text); outline-offset: 3px; }
+/* Brillo lento que cruza el botón cada pocos segundos */
+.promo-bar-btn::after {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.28), transparent);
+  translate: -150% 0; animation: promo-shine 6s cubic-bezier(.65,0,.35,1) 1.5s infinite;
+}
+@keyframes promo-shine { 0%, 70% { translate: -150% 0; } 100% { translate: 350% 0; } }
+@media (prefers-reduced-motion: reduce) { .promo-bar-btn::after { animation: none; display: none; } }
+.promo-bar-close { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; border: 0; background: none; color: var(--color-text); font-size: 26px; line-height: 1; cursor: pointer; }
+@media (max-width: 520px) {
+  .promo-bar { padding: 12px 48px 14px 16px; }
+  .promo-bar-text { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .promo-bar-price { font-size: 34px; }
+  .promo-bar-info { font-size: 13px; line-height: 18px; }
+  .promo-bar-btn { width: 100%; justify-content: center; }
+}

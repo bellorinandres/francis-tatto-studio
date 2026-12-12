@@ -162,6 +162,25 @@
   });
 })();
 
+// Promo: botones de WhatsApp con el mensaje de la promo ya escrito
+(() => {
+  const es = document.documentElement.lang.toLowerCase().startsWith('es');
+  const base = document.getElementById('whatsapp-link-float');
+  const msg = {
+    pt: ['Oi, Francis! Vi a promo de lançamento (tatuagem até 5 cm por R$64) e quero o desenho nº ___.',
+         'Oi, Francis! Vi a promo de lançamento (até 5 cm por R$64) e tenho outro desenho. Posso mandar a referência?'],
+    es: ['¡Hola, Francis! Vi la promo de lanzamiento (tatuaje de hasta 5 cm por R$64) y quiero el diseño nº ___.',
+         '¡Hola, Francis! Vi la promo de lanzamiento (hasta 5 cm por R$64) y tengo otro diseño. ¿Puedo enviarte la referencia?'],
+  }[es ? 'es' : 'pt'];
+  document.querySelectorAll('[data-wa-promo]').forEach((a) => {
+    const own = a.dataset.waPromo === 'own';
+    if (base) a.href = base.href.split('?')[0] + '?text=' + encodeURIComponent(msg[own ? 1 : 0]);
+    a.addEventListener('click', () => {
+      if (typeof gtag === 'function') gtag('event', 'whatsapp_click', { link_location: own ? 'promo_propio' : 'promo', language: es ? 'es' : 'pt' });
+    });
+  });
+})();
+
 // Estilos: cada botón abre WhatsApp con el estilo ya escrito
 (() => {
   const es = document.documentElement.lang.toLowerCase().startsWith('es');
@@ -234,4 +253,18 @@
   });
   watch.observe(hero);
   if (form) watch.observe(form);
+})();
+
+// Banner de la promo: se oculta al cerrarlo o pasado el 31/12/2026 (hora de Brasil)
+(() => {
+  const bar = document.getElementById('promo-bar');
+  if (!bar) return;
+  const KEY = 'promo-bar-lancamento-2026';
+  let closed = false;
+  try { closed = localStorage.getItem(KEY) === '1'; } catch {} // modo privado: vuelve a aparecer
+  if (closed || Date.now() >= Date.parse('2027-01-01T00:00:00-03:00')) return bar.remove();
+  bar.querySelector('.promo-bar-close').addEventListener('click', () => {
+    try { localStorage.setItem(KEY, '1'); } catch {}
+    bar.remove();
+  });
 })();
