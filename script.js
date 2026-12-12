@@ -255,16 +255,30 @@
   if (form) watch.observe(form);
 })();
 
-// Banner de la promo: se oculta al cerrarlo o pasado el 31/12/2026 (hora de Brasil)
+// Banner de la promo: la X lo oculta solo en esta visita; se quita pasado el 31/12/2026 (hora de Brasil)
 (() => {
   const bar = document.getElementById('promo-bar');
   if (!bar) return;
-  const KEY = 'promo-bar-lancamento-2026';
-  let closed = false;
-  try { closed = localStorage.getItem(KEY) === '1'; } catch {} // modo privado: vuelve a aparecer
-  if (closed || Date.now() >= Date.parse('2027-01-01T00:00:00-03:00')) return bar.remove();
+  if (Date.now() >= Date.parse('2027-01-01T00:00:00-03:00')) return bar.remove();
+  // La X lo cierra subiendo suave (altura a 0); con movimiento reducido desaparece directo
   bar.querySelector('.promo-bar-close').addEventListener('click', () => {
-    try { localStorage.setItem(KEY, '1'); } catch {}
-    bar.remove();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return bar.remove();
+    bar.style.maxHeight = bar.offsetHeight + 'px';
+    bar.classList.add('is-closing');
+    void bar.offsetHeight; // fija el punto de partida de la transición
+    bar.style.maxHeight = '0px';
+    setTimeout(() => bar.remove(), 800);
   });
+  // Al recargar el navegador restaura el scroll y el banner queda fuera de vista: se sube suave para mostrarlo
+  if (!location.hash) addEventListener('load', () => setTimeout(() => {
+    if (scrollY > 0) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, 150));
+})();
+
+// Promo página: pasado el 31/12/2026 (hora de Brasil) se reemplaza la oferta por el aviso de cierre
+(() => {
+  const ended = document.querySelector('.promo-ended');
+  if (!ended || Date.now() < Date.parse('2027-01-01T00:00:00-03:00')) return;
+  ended.hidden = false;
+  document.body.classList.add('promo-expired');
 })();
