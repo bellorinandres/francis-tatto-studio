@@ -593,7 +593,6 @@ html { scroll-padding-top: 66px; scrollbar-width: thin; scrollbar-color: var(--c
 /* El banner baja empujando la página (la altura crece de 0 a la real) */
 .promo-bar { animation: promo-drop .9s cubic-bezier(.65,0,.35,1) .4s backwards; }
 @keyframes promo-drop { from { max-height: 0; padding-block: 0; opacity: 0; overflow: hidden; } to { max-height: 220px; opacity: 1; overflow: hidden; } }
-.promo-bar.is-closing { overflow: hidden; padding-block: 0; opacity: 0; animation: none; transition: max-height .7s cubic-bezier(.65,0,.35,1), padding-block .7s cubic-bezier(.65,0,.35,1), opacity .5s cubic-bezier(.65,0,.35,1); }
 @media (prefers-reduced-motion: reduce) {
   .promo-bar { animation: none; }
   .promo-bar-old::after, .promo-bar-new, .promo-bar-btn span { animation: none; }
@@ -603,3 +602,14 @@ html { scroll-padding-top: 66px; scrollbar-width: thin; scrollbar-color: var(--c
 
 /* Después del 31/12/2026 la página muestra solo el aviso de promoción terminada */
 .promo-expired .promo-live, .promo-expired .hr, .promo-expired .mobile-cta { display: none; }
+
+/* Barra mínima que queda al cerrar el banner: el banner se pliega mientras ella crece, sin saltos; tocarla lo baja de nuevo */
+.promo-bar { transition: max-height .7s cubic-bezier(.65,0,.35,1), padding-block .7s cubic-bezier(.65,0,.35,1), opacity .45s cubic-bezier(.65,0,.35,1) .3s; }
+.promo-bar.is-moving, .promo-bar.is-folded { overflow: hidden; }
+.promo-bar.is-folded { padding-block: 0; opacity: 0; transition-delay: 0s, 0s, 0s; transition-duration: .7s, .7s, .3s; }
+.promo-mini { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-height: 0; padding: 0 16px; border: 0; overflow: hidden; opacity: 0; background: var(--color-accent); color: var(--color-text); font: inherit; font-size: 14px; line-height: 24px; cursor: pointer; transition: max-height .7s cubic-bezier(.65,0,.35,1), padding-block .7s cubic-bezier(.65,0,.35,1), opacity .25s cubic-bezier(.65,0,.35,1); }
+.promo-mini.is-shown { max-height: 44px; padding-block: 10px; opacity: 1; transition-duration: .7s, .7s, .45s; transition-delay: 0s, 0s, .35s; }
+.promo-mini strong { font-family: var(--font-heading); font-size: 20px; line-height: 1; }
+.promo-mini:hover { text-decoration: underline; }
+.promo-mini:focus-visible { outline: 2px solid var(--color-text); outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .promo-bar, .promo-bar.is-folded, .promo-mini, .promo-mini.is-shown { transition: none; } }

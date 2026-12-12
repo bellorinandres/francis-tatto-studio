@@ -155,6 +155,7 @@
     img.replaceWith(open);
     open.append(img);
     open.addEventListener('click', () => {
+      if (img.closest('.promo-item') && typeof gtag === 'function') gtag('event', 'promo_design', { design: (img.src.match(/tatuagem-(\d+)/) || [])[1], language: es ? 'es' : 'pt' });
       big.src = img.src;
       big.alt = img.alt;
       dialog.showModal();
@@ -176,7 +177,7 @@
     const own = a.dataset.waPromo === 'own';
     if (base) a.href = base.href.split('?')[0] + '?text=' + encodeURIComponent(msg[own ? 1 : 0]);
     a.addEventListener('click', () => {
-      if (typeof gtag === 'function') gtag('event', 'whatsapp_click', { link_location: own ? 'promo_propio' : 'promo', language: es ? 'es' : 'pt' });
+      if (typeof gtag === 'function') gtag('event', 'whatsapp_click', { link_location: own ? 'promo_propio' : a.closest('.mobile-cta') ? 'promo_barra' : 'promo', language: es ? 'es' : 'pt' });
     });
   });
 })();
@@ -255,23 +256,52 @@
   if (form) watch.observe(form);
 })();
 
-// Banner de la promo: la X lo oculta solo en esta visita; se quita pasado el 31/12/2026 (hora de Brasil)
+// Banner de la promo: la X lo pliega a una barra mínima que lo vuelve a bajar; se quita pasado el 31/12/2026 (hora de Brasil)
 (() => {
   const bar = document.getElementById('promo-bar');
-  if (!bar) return;
-  if (Date.now() >= Date.parse('2027-01-01T00:00:00-03:00')) return bar.remove();
-  // La X lo cierra subiendo suave (altura a 0); con movimiento reducido desaparece directo
+  const mini = document.getElementById('promo-mini');
+  if (!bar || !mini) return;
+  if (Date.now() >= Date.parse('2027-01-01T00:00:00-03:00')) { bar.remove(); mini.remove(); return; }
+  const lang = document.documentElement.lang.toLowerCase().startsWith('es') ? 'es' : 'pt';
+  const ev = (action) => { if (typeof gtag === 'function') gtag('event', 'promo_banner', { action, language: lang }); };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  ev('view');
+  bar.querySelector('.promo-bar-btn').addEventListener('click', () => ev('click'));
+  const MS = reduced ? 0 : 700;
+  // Plegar y abrir son un solo movimiento: el banner cambia de altura a la vez que crece/se encoge la barra mínima
   bar.querySelector('.promo-bar-close').addEventListener('click', () => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return bar.remove();
+    ev('close');
     bar.style.maxHeight = bar.offsetHeight + 'px';
-    bar.classList.add('is-closing');
     void bar.offsetHeight; // fija el punto de partida de la transición
     bar.style.maxHeight = '0px';
-    setTimeout(() => bar.remove(), 800);
+    bar.classList.add('is-folded');
+    bar.inert = true;
+    mini.inert = false;
+    mini.classList.add('is-shown');
+    mini.setAttribute('aria-expanded', 'false');
+  });
+  mini.addEventListener('click', () => {
+    ev('reopen');
+    // altura natural del banner, medida sin transición
+    bar.style.transition = 'none';
+    bar.classList.remove('is-folded');
+    bar.style.maxHeight = '';
+    const h = bar.offsetHeight;
+    bar.classList.add('is-folded');
+    bar.style.maxHeight = '0px';
+    void bar.offsetHeight;
+    bar.style.transition = '';
+    bar.classList.add('is-moving');
+    bar.classList.remove('is-folded');
+    bar.style.maxHeight = h + 'px';
+    bar.inert = false;
+    mini.classList.remove('is-shown');
+    mini.inert = true;
+    setTimeout(() => { bar.style.maxHeight = ''; bar.classList.remove('is-moving'); }, MS + 50);
   });
   // Al recargar el navegador restaura el scroll y el banner queda fuera de vista: se sube suave para mostrarlo
   if (!location.hash) addEventListener('load', () => setTimeout(() => {
-    if (scrollY > 0) scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (scrollY > 0) scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   }, 150));
 })();
 
