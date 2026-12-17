@@ -357,3 +357,43 @@
   }), { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
   items.forEach((el) => io.observe(el));
 })();
+
+// Página Links: los botones salen de /perfil.json (mismo archivo que editará el dashboard)
+(() => {
+  const list = document.getElementById('links-list');
+  if (!list) return;
+  // una sola página: idioma del navegador (es si empieza con "es"), pt por defecto
+  const es = (navigator.languages?.[0] || navigator.language || 'pt').toLowerCase().startsWith('es');
+  const L = es ? 'es' : 'pt';
+  const pick = (v) => (v && typeof v === 'object' ? v[L] : v);
+  if (es) {
+    document.documentElement.lang = 'es';
+    document.getElementById('links-foot').textContent = 'Francis · Tatuaje a domicilio · Curitiba';
+    document.getElementById('links-back').textContent = 'Volver al sitio';
+    document.getElementById('links-back').href = '/es/';
+    list.firstElementChild.textContent = 'Reservar por WhatsApp';
+  }
+  fetch('/perfil.json').then((r) => r.json()).then((p) => {
+    const href = {
+      whatsapp: p.whatsapp && 'https://wa.me/' + p.whatsapp.replace(/\D/g, ''),
+      tiktok: p.tiktok && 'https://www.tiktok.com/@' + p.tiktok.replace(/^@/, ''),
+      instagram: p.instagram && 'https://www.instagram.com/' + p.instagram.replace(/^@/, ''),
+      maps: p.maps,
+    };
+    const sub = document.getElementById('links-sub');
+    if (sub && pick(p.descripcion)) sub.textContent = pick(p.descripcion);
+    list.replaceChildren(...p.links.flatMap((l) => {
+      const url = l.tipo === 'url' ? pick(l.url) : href[l.tipo];
+      if (!url || (l.hasta && Date.now() >= Date.parse(l.hasta))) return [];
+      const a = document.createElement('a');
+      a.className = 'btn' + (l.destacado ? ' btn-primary' : '');
+      a.href = url;
+      a.textContent = pick(l.texto);
+      if (/^https?:/.test(url)) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.addEventListener('click', () => {
+        if (typeof gtag === 'function') gtag('event', 'link_click', { link_id: l.id, language: es ? 'es' : 'pt' });
+      });
+      return [a];
+    }));
+  }).catch(() => {}); // si falla, queda el botón de WhatsApp del HTML
+})();

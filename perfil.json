@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "nombre": "Francis Tattoo",
+  "ciudad": "Curitiba",
+  "descripcion": {
+    "pt": "Tatuagem fine line e delicada em domicílio · Curitiba e região",
+    "es": "Tatuaje fine line y delicado a domicilio · Curitiba y región"
+  },
+  "whatsapp": "5541999006265",
+  "tiktok": "@francistattoo_",
+  "instagram": "",
+  "maps": "",
+  "links": [
+    { "id": "whatsapp", "tipo": "whatsapp", "destacado": true,
+      "texto": { "pt": "Agendar pelo WhatsApp", "es": "Reservar por WhatsApp" } },
+    { "id": "promo", "tipo": "url", "hasta": "2027-01-01T00:00:00-03:00",
+      "url": { "pt": "/promocao/", "es": "/es/promocion/" },
+      "texto": { "pt": "Promo: tatuagem até 5 cm por R$64", "es": "Promo: tatuaje hasta 5 cm por R$64" } },
+    { "id": "portfolio", "tipo": "url",
+      "url": { "pt": "/#portfolio", "es": "/es/#portfolio" },
+      "texto": { "pt": "Ver portfólio", "es": "Ver portafolio" } },
+    { "id": "instagram", "tipo": "instagram",
+      "texto": { "pt": "Instagram", "es": "Instagram" } },
+    { "id": "tiktok", "tipo": "tiktok",
+      "texto": { "pt": "TikTok", "es": "TikTok" } },
+    { "id": "maps", "tipo": "maps",
+      "texto": { "pt": "Avalie no Google", "es": "Reseña en Google" } },
+    { "id": "blog", "tipo": "url",
+      "url": { "pt": "/blog/", "es": "/es/blog/" },
+      "texto": { "pt": "Blog: cuidados e dicas", "es": "Blog: cuidados y consejos" } }
+  ]
+}

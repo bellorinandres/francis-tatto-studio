@@ -19,3 +19,6 @@
   Cache-Control: public, max-age=604800
 /logo-wave.svg
   Cache-Control: public, max-age=604800
+
+/perfil.json
+  Cache-Control: public, max-age=60

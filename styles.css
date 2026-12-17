@@ -672,3 +672,12 @@ html { scroll-padding-top: 66px; scrollbar-width: thin; scrollbar-color: var(--c
   .promo-hero::after, .promo-hero-btn::after { display: none; }
   .promo-hero-badge { rotate: -5deg; }
 }
+
+/* Página Links */
+.links-page { max-width: 460px; margin: 0 auto; padding: 56px 0 40px; text-align: center; }
+.links-logo { display: block; margin: 0 auto 12px; }
+.links-title { font-family: var(--font-heading); font-size: 40px; line-height: 1.1; margin: 0; }
+.links-sub { margin: 8px 0 32px; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
+.links-list { display: grid; gap: 14px; }
+.links-list .btn { border-color: var(--color-divider); padding-block: 16px; font-size: 16px; }
+.links-list .btn-primary { border-color: var(--color-accent); }
