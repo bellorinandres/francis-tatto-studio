@@ -371,7 +371,7 @@
     document.getElementById('links-foot').textContent = 'Francis · Tatuaje a domicilio · Curitiba';
     document.getElementById('links-back').textContent = 'Volver al sitio';
     document.getElementById('links-back').href = '/es/';
-    list.firstElementChild.textContent = 'Reservar por WhatsApp';
+    list.firstElementChild.textContent = 'Reservar por WhatsApp'; // el resto lo rehace el JSON
   }
   fetch('/perfil.json').then((r) => r.json()).then((p) => {
     const href = {
@@ -382,7 +382,7 @@
     };
     const sub = document.getElementById('links-sub');
     if (sub && pick(p.descripcion)) sub.textContent = pick(p.descripcion);
-    list.replaceChildren(...p.links.flatMap((l) => {
+    const nuevos = p.links.flatMap((l) => {
       const url = l.tipo === 'url' ? pick(l.url) : href[l.tipo];
       if (!url || (l.hasta && Date.now() >= Date.parse(l.hasta))) return [];
       const a = document.createElement('a');
@@ -394,6 +394,12 @@
         if (typeof gtag === 'function') gtag('event', 'link_click', { link_id: l.id, language: es ? 'es' : 'pt' });
       });
       return [a];
-    }));
+    });
+    // si ya coincide con el HTML inicial, no se reemplaza (evita repetir la animación de entrada)
+    const firma = (nodos) => nodos.map((n) => n.getAttribute('href') + '|' + n.textContent).join('\n');
+    if (firma(nuevos) !== firma([...list.children])) {
+      list.classList.add('links-ready');
+      list.replaceChildren(...nuevos);
+    }
   }).catch(() => {}); // si falla, queda el botón de WhatsApp del HTML
 })();
