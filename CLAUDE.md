@@ -11,6 +11,10 @@ Sitio estático del estudio de tatuajes de Francis en Curitiba (francistattoo.co
 - Un push a `main` despliega solo en Cloudflare (Worker `francistattoo`, `wrangler.jsonc`). Lo que no deba publicarse va en `.assetsignore`. No hacer push ni desplegar sin que Andres lo pida.
 - Al agregar o quitar una página del blog, actualizar `sitemap.xml` y el índice del blog (`blog/index.html`, `es/blog/`).
 
+## Datos de contacto (`perfil.json`)
+- `perfil.json` es la fuente única: WhatsApp, TikTok, Instagram, Maps y los botones de `/links/`. Tras editarlo: `node scripts/sync-perfil.mjs` (propaga a `script.js`, las home, los 404 y el HTML inicial de `/links/`). El hook de git `pre-commit` corre `--check` y bloquea el commit si hay desfase (el hook es local: en otra máquina copiarlo desde `.git/hooks/pre-commit`).
+- Instagram o Maps vacíos = el botón no aparece.
+
 ## Restricciones
 - `_headers` define una Content-Security-Policy estricta (`style-src 'self'`, `script-src` solo propio y Google Tag Manager). No usar estilos ni scripts en línea: van en `styles.css` y `script.js`. Un origen externo nuevo exige actualizar la política en `_headers`.
 - Los archivos de `assets/` se sirven con caché inmutable de un año: para reemplazar una imagen, usar un nombre de archivo nuevo.
