@@ -673,13 +673,23 @@ html { scroll-padding-top: 66px; scrollbar-width: thin; scrollbar-color: var(--c
   .promo-hero-badge { rotate: -5deg; }
 }
 
-/* Página Links */
-.links-page { max-width: 460px; min-height: calc(100svh - 96px); margin: 0 auto; padding: 40px 0; display: flex; flex-direction: column; justify-content: center; text-align: center; } /* centrada en pantalla; el padding inferior deja el último botón visible sobre el aviso de cookies, y si el contenido es más alto que la pantalla se hace scroll */
+/* Página Links: todo centrado en una pantalla, sin scroll si cabe; si no cabe, se desliza */
+.page:has(.links-page) { padding-bottom: 0; }
+.page:has(.links-page) .container { min-height: 100svh; display: flex; flex-direction: column; }
+.links-page { width: 100%; max-width: 460px; flex: 1; margin: 0 auto; padding: 32px 0; display: flex; flex-direction: column; justify-content: center; text-align: center; }
 .links-logo { display: block; margin: 0 auto 12px; }
 .links-title { font-family: var(--font-heading); font-size: 40px; line-height: 1.1; margin: 0; }
 .links-sub { margin: 8px 0 32px; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
 .links-list { display: grid; gap: 14px; }
 .links-list .btn { border-color: var(--color-divider); padding-block: 16px; font-size: 16px; }
 .links-list .btn-primary { border-color: var(--color-accent); }
-@media (max-width: 700px) { .links-page { padding-bottom: 150px; } }
-.links-page + .site-footer { justify-content: center; text-align: center; flex-direction: column; align-items: center; gap: 8px; }
+.links-page + .site-footer { justify-content: center; text-align: center; flex-direction: column; align-items: center; gap: 4px; padding: 16px 0 20px; font-size: 14px; }
+@media (max-height: 720px) {
+  .links-page { padding: 12px 0; }
+  .links-logo { width: 72px; height: auto; margin-bottom: 4px; }
+  .links-title { font-size: 32px; }
+  .links-sub { margin: 4px 0 18px; font-size: 15px; line-height: 22px; }
+  .links-list { gap: 10px; }
+  .links-list .btn { padding-block: 12px; }
+  .links-page + .site-footer { padding: 8px 0 12px; }
+}
