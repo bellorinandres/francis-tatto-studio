@@ -356,6 +356,21 @@ figure { margin: 0; }
   color: color-mix(in srgb, var(--color-text) 70%, transparent);
 }
 .footer-links { display: flex; gap: 28px; }
+.site-footer--rich { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; padding: 56px 0 40px; }
+.footer-social { display: flex; gap: 12px; justify-self: end; }
+.footer-icon {
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+  border: 1px solid var(--color-divider); border-radius: 50%; color: var(--color-accent-text); text-decoration: none;
+  transition: background-color .3s, border-color .3s, color .3s;
+}
+.footer-icon svg { width: 20px; height: 20px; }
+.footer-icon:is(:hover, :focus-visible) { background: var(--color-accent-text); border-color: var(--color-accent-text); color: #fff; }
+.footer-legal { display: flex; gap: 20px; font-size: 12.5px; }
+.footer-legal :is(a, button) { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+@media (max-width: 640px) {
+  .site-footer--rich { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 18px; }
+  .site-footer--rich .footer-social { order: -1; justify-self: center; }
+}
 
 /* Floating WhatsApp button + mobile sticky CTA */
 .wa-float {

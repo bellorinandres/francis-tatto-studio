@@ -23,7 +23,7 @@
 
   document.querySelectorAll('#tiktok-link, #tiktok-link-footer').forEach((el) => {
     el.href = tiktokUrl;
-    if (el.id === 'tiktok-link-footer') el.textContent = 'TikTok ' + CONFIG.tiktok;
+    if (el.id === 'tiktok-link-footer' && !el.querySelector('svg')) el.textContent = 'TikTok ' + CONFIG.tiktok;
   });
   document.querySelectorAll('#whatsapp-link, #whatsapp-link-footer, #whatsapp-link-float').forEach((el) => {
     el.href = whatsappUrl;
