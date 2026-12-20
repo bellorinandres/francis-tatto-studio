@@ -65,18 +65,22 @@
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    const nome = document.getElementById('fr-nome').value.trim();
+    const quando = document.getElementById('fr-quando').value.trim();
     const ideia = document.getElementById('fr-ideia').value.trim();
     const local = document.getElementById('fr-local').value.trim();
     const tamanho = document.getElementById('fr-tam').value.trim();
     const referencia = document.getElementById('fr-ref').value.trim();
 
     const linhas = [T.greeting];
+    if (nome) linhas.push((isES ? 'Nombre' : 'Nome') + ': ' + nome);
     if (ideia) linhas.push(T.idea + ': ' + ideia);
     if (local) linhas.push(T.place + ': ' + local);
     const bairro = document.getElementById('fr-bairro')?.value;
     if (bairro) linhas.push((isES ? 'Barrio' : 'Bairro') + ': ' + bairro);
     if (tamanho) linhas.push(T.size + ': ' + tamanho + ' ' + T.unit);
     if (referencia) linhas.push(T.refs + ': ' + referencia);
+    if (quando) linhas.push((isES ? 'Fecha/horario preferido' : 'Data/horário preferido') + ': ' + quando);
     if (primeira !== null) linhas.push(T.first + ': ' + (primeira ? T.yes : T.no));
 
     const mensagem = linhas.join('\n');
@@ -113,7 +117,34 @@
   close.className = 'zoom-close';
   close.textContent = '×';
   close.setAttribute('aria-label', es ? 'Cerrar' : 'Fechar');
-  dialog.append(close, big);
+  const cap = document.createElement('p');
+  cap.className = 'zoom-cap';
+  dialog.append(close, big, cap);
+  let group = [];
+  let cur = 0;
+  const show = (i) => {
+    cur = (i + group.length) % group.length;
+    big.src = group[cur].src;
+    big.alt = group[cur].alt;
+    cap.textContent = group[cur].alt;
+  };
+  const nav = (dir, label, text) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'zoom-nav zoom-' + dir;
+    b.textContent = text;
+    b.setAttribute('aria-label', label);
+    b.addEventListener('click', (e) => { e.stopPropagation(); show(cur + (dir === 'next' ? 1 : -1)); });
+    return b;
+  };
+  const multi = !document.querySelector('.promo-grid');
+  if (multi) dialog.append(nav('prev', es ? 'Anterior' : 'Anterior', '‹'), nav('next', es ? 'Siguiente' : 'Próxima', '›'));
+  close.addEventListener('click', (e) => { e.stopPropagation(); dialog.close(); });
+  dialog.addEventListener('keydown', (e) => {
+    if (!multi || group.length < 2) return;
+    if (e.key === 'ArrowRight') show(cur + 1);
+    if (e.key === 'ArrowLeft') show(cur - 1);
+  });
   let zcta = null; // en la promo, el desenho ampliado trae su botón de reserva
   if (document.querySelector('.promo-grid')) {
     dialog.classList.add('zoom-promo');
@@ -144,8 +175,9 @@
           : `Oi, Francis! Vi a promo de lançamento (tatuagem até 5 cm por R$64) e quero o desenho nº ${n}.`);
         zcta.onclick = () => { if (typeof gtag === 'function') gtag('event', 'whatsapp_click', { link_location: 'promo_desenho', design: n, language: es ? 'es' : 'pt' }); };
       }
-      big.src = img.src;
-      big.alt = img.alt;
+      group = [...img.closest('.portfolio-grid, .designs-grid, .promo-grid')?.querySelectorAll('img') || [img]];
+      dialog.classList.toggle('single', group.length < 2);
+      show(group.indexOf(img));
       dialog.showModal();
     });
   });

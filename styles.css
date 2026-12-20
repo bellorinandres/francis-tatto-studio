@@ -178,7 +178,7 @@ figure { margin: 0; }
 }
 .card-kicker { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-text); }
 .card-title { font-family: var(--font-heading); font-weight: 400; font-size: 17px; line-height: 1.2; }
-.card-body { margin: 0; font-size: 13px; opacity: 0.8; flex: 1; text-align: justify; hyphens: auto; }
+.card-body { margin: 0; font-size: 13px; opacity: 0.8; flex: 1; text-align: left; }
 
 .nav {
   display: flex; align-items: center; gap: var(--space-4);
@@ -300,7 +300,7 @@ figure { margin: 0; }
 
 .about-copy {
   font-size: 15.5px; line-height: 28px; margin: 24px 0 0; max-width: 48ch;
-  text-align: justify; hyphens: auto; color: color-mix(in srgb, var(--color-text) 82%, transparent);
+  text-align: left; color: color-mix(in srgb, var(--color-text) 82%, transparent);
 }
 .about-copy + .about-copy { margin-top: 28px; }
 
@@ -745,3 +745,19 @@ html { scroll-padding-top: 66px; scrollbar-width: thin; scrollbar-color: var(--c
 .designs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
 .designs-grid .plate-portfolio { aspect-ratio: 1; background: #fff; }
 .designs-grid .plate-img { object-fit: contain; padding: 10px; background: #fff; }
+
+/* Fase 5: formulario, lightbox, ritmo de secciones */
+.input::placeholder { color: color-mix(in srgb, var(--color-text) 62%, transparent); opacity: 1; }
+.input:invalid:not(:placeholder-shown):not(:focus) { border-color: #a33; }
+.agenda-form button[type="submit"] { background: var(--color-accent-text); border-color: var(--color-accent-text); color: var(--color-bg); min-height: 48px; font-size: 16px; }
+.agenda-form button[type="submit"]:is(:hover, :focus-visible) { background: var(--color-text); border-color: var(--color-text); }
+.card-meta { margin: 0; font-size: 12px; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
+.zoom[open] { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.zoom-cap { margin: 0; max-width: 60ch; text-align: center; font-size: 14px; line-height: 20px; color: #fff; }
+.zoom img { max-height: 80vh; }
+.zoom-nav { position: absolute; top: 40%; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgb(0 0 0 / .55); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+.zoom-prev { left: 8px; } .zoom-next { right: 8px; }
+.zoom.single .zoom-nav { display: none; }
+.zoom-nav:focus-visible, .zoom-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.section { padding: 64px 0; }
+@media (max-width: 680px) { .section { padding: 44px 0; } }

@@ -374,13 +374,17 @@
         </div>
         <form id="agenda-form" class="agenda-form">
           <div class="field">
+            <label for="fr-nome">Tu nombre *</label>
+            <input class="input" id="fr-nome" type="text" autocomplete="given-name" required placeholder="Cómo te llamas">
+          </div>
+          <div class="field">
               <label for="fr-bairro">¿Cuál es tu barrio?</label>
               <select class="input" id="fr-bairro"><option value="">Elige tu barrio</option><option>Água Verde</option><option>Batel</option><option>Bigorrilho</option><option>Bom Retiro</option><option>Butiatuvinha</option><option>Campina do Siqueira</option><option>Campo Comprido</option><option>Cascatinha</option><option>Centro</option><option>Fazendinha</option><option>Lamenha Pequena</option><option>Mercês</option><option>Mossunguê</option><option>Orleans</option><option>Pilarzinho</option><option>Riviera</option><option>Santa Felicidade</option><option>Santo Inácio</option><option>São Braz</option><option>São Francisco</option><option>São João</option><option>Vista Alegre</option><option>Otro barrio</option></select>
             </div>
             <p class="area-status" id="area-status" aria-live="polite"></p>
           <div class="field">
-            <label for="fr-ideia">La idea del tatuaje</label>
-            <input class="input" id="fr-ideia" type="text" placeholder="Una rama de ruda, fineline">
+            <label for="fr-ideia">La idea del tatuaje *</label>
+            <input class="input" id="fr-ideia" type="text" required placeholder="Una rama de ruda, fineline">
           </div>
           <div class="form-row">
             <div class="field">
@@ -403,8 +407,12 @@
               <button type="button" class="seg-opt" id="fr-primeira-nao" aria-pressed="false">No</button>
             </div>
           </div>
+          <div class="field">
+            <label for="fr-quando">Fecha u horario preferido (opcional)</label>
+            <input class="input" id="fr-quando" type="text" placeholder="Ej.: sábado por la tarde">
+          </div>
           <button type="submit" class="btn btn-primary btn-block">Enviar por WhatsApp</button>
-          <p class="form-hint">Si tienes fotos de referencia, envíalas directo en la conversación.</p>
+          <p class="form-hint">* obligatorio · Si tienes fotos de referencia, envíalas directo en la conversación.</p>
         </form>
       </div>
     </section>

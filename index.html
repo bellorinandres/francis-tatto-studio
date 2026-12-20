@@ -305,18 +305,21 @@
       <div class="blog-grid">
         <a class="card" href="/blog/primeira-tatuagem/">
           <p class="card-kicker">Primeira vez</p>
+          <p class="card-meta">17 de setembro de 2026 · por Francis</p>
           <h3 class="card-title">Sua primeira tatuagem sem medo</h3>
           <p class="card-body">Dor, preparação, o passo a passo no estúdio e os cuidados depois da sessão.</p>
           <span class="card-more">Ler guia →</span>
         </a>
         <a class="card" href="/blog/precos-tatuagem-fine-line-curitiba/">
           <p class="card-kicker">Preços</p>
+          <p class="card-meta">17 de setembro de 2026 · por Francis</p>
           <h3 class="card-title">Quanto custa uma fine line?</h3>
           <p class="card-body">Faixas de valor aproximadas e o que influencia o preço antes de pedir seu orçamento.</p>
           <span class="card-more">Ler guia →</span>
         </a>
         <a class="card" href="/blog/guia-de-cicatrizacao/">
           <p class="card-kicker">Aftercare</p>
+          <p class="card-meta">17 de setembro de 2026 · por Francis</p>
           <h3 class="card-title">Como cicatrizar bem</h3>
           <p class="card-body">Retirada do curativo, lavagem, hidratação e o que é proibido nas primeiras semanas.</p>
           <span class="card-more">Ler guia →</span>
@@ -374,13 +377,17 @@
         </div>
         <form id="agenda-form" class="agenda-form">
           <div class="field">
+            <label for="fr-nome">Seu nome *</label>
+            <input class="input" id="fr-nome" type="text" autocomplete="given-name" required placeholder="Como você se chama">
+          </div>
+          <div class="field">
               <label for="fr-bairro">Qual é o seu bairro?</label>
               <select class="input" id="fr-bairro"><option value="">Escolha o seu bairro</option><option>Água Verde</option><option>Batel</option><option>Bigorrilho</option><option>Bom Retiro</option><option>Butiatuvinha</option><option>Campina do Siqueira</option><option>Campo Comprido</option><option>Cascatinha</option><option>Centro</option><option>Fazendinha</option><option>Lamenha Pequena</option><option>Mercês</option><option>Mossunguê</option><option>Orleans</option><option>Pilarzinho</option><option>Riviera</option><option>Santa Felicidade</option><option>Santo Inácio</option><option>São Braz</option><option>São Francisco</option><option>São João</option><option>Vista Alegre</option><option>Outro bairro</option></select>
             </div>
             <p class="area-status" id="area-status" aria-live="polite"></p>
           <div class="field">
-            <label for="fr-ideia">A ideia da tatuagem</label>
-            <input class="input" id="fr-ideia" type="text" placeholder="Um ramo de arruda, fineline">
+            <label for="fr-ideia">A ideia da tatuagem *</label>
+            <input class="input" id="fr-ideia" type="text" required placeholder="Um ramo de arruda, fineline">
           </div>
           <div class="form-row">
             <div class="field">
@@ -403,8 +410,12 @@
               <button type="button" class="seg-opt" id="fr-primeira-nao" aria-pressed="false">Não</button>
             </div>
           </div>
+          <div class="field">
+            <label for="fr-quando">Data ou horário preferido (opcional)</label>
+            <input class="input" id="fr-quando" type="text" placeholder="Ex.: sábado à tarde">
+          </div>
           <button type="submit" class="btn btn-primary btn-block">Enviar no WhatsApp</button>
-          <p class="form-hint">Se tiver fotos de referência, envie direto na conversa.</p>
+          <p class="form-hint">* obrigatório · Se tiver fotos de referência, envie direto na conversa.</p>
         </form>
       </div>
     </section>
