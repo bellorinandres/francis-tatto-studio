@@ -87,36 +87,6 @@
 })();
 
 // Título del hero que se escribe letra por letra. Las letras ya ocupan su sitio (solo opacidad): nada se mueve.
-(() => {
-  const h1 = document.querySelector('.hero-title');
-  if (!h1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
-  const walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while (walker.nextNode()) if (!walker.currentNode.parentElement.closest('svg')) nodes.push(walker.currentNode);
-  const letters = [];
-  for (const node of nodes) {
-    // sin los saltos y sangrías del HTML
-    if (!node.textContent.trim() && node.textContent.includes('\n')) continue;
-    node.replaceWith(...[...node.textContent].map((c) => {
-      const s = document.createElement('span');
-      s.textContent = c;
-      s.className = 'type-wait';
-      s.setAttribute('aria-hidden', 'true');
-      letters.push(s);
-      return s;
-    }));
-  }
-  h1.classList.add('typing');
-  let i = 0;
-  const next = () => {
-    if (i === letters.length) return h1.classList.remove('typing'); // ahora entra la ola
-    letters[i++].classList.remove('type-wait');
-    setTimeout(next, 28);
-  };
-  next();
-})();
-
 // Portafolio: ampliar la foto al tocar y botón de WhatsApp con mensaje listo
 (() => {
   const es = document.documentElement.lang.toLowerCase().startsWith('es');
@@ -287,8 +257,23 @@
   bar.querySelector('.promo-bar-btn').addEventListener('click', () => ev('click'));
   const MS = reduced ? 0 : 700;
   // Plegar y abrir son un solo movimiento: el banner cambia de altura a la vez que crece/se encoge la barra mínima
+  const KEY = 'promo-plegada';
+  const remember = (v) => { try { v ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {} };
+  let folded = false;
+  try { folded = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (folded) { // cerrada antes: se carga ya plegada, sin animación
+    bar.style.animation = 'none';
+    bar.style.maxHeight = '0px';
+    bar.classList.add('is-folded');
+    bar.inert = true;
+    mini.style.transition = 'none';
+    mini.inert = false;
+    mini.classList.add('is-shown');
+    requestAnimationFrame(() => { mini.style.transition = ''; });
+  }
   bar.querySelector('.promo-bar-close').addEventListener('click', () => {
     ev('close');
+    remember(true);
     bar.style.maxHeight = bar.offsetHeight + 'px';
     void bar.offsetHeight; // fija el punto de partida de la transición
     bar.style.maxHeight = '0px';
@@ -300,6 +285,7 @@
   });
   mini.addEventListener('click', () => {
     ev('reopen');
+    remember(false);
     // altura natural del banner, medida sin transición
     bar.style.transition = 'none';
     bar.classList.remove('is-folded');
