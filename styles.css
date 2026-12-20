@@ -723,7 +723,7 @@ html { scroll-padding-top: 66px; scrollbar-width: thin; scrollbar-color: var(--c
 .promo-bar-short { font-family: var(--font-body); font-size: 13px; font-weight: 400; white-space: nowrap; }
 /* Primera pantalla: foto real, promo compacta y sin tapar el CTA en celular */
 .hero-photo { margin: 36px 0 0; }
-.hero-photo img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; object-position: center 35%; border-radius: var(--radius-md); }
+.hero-photo img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; object-position: center 55%; border-radius: var(--radius-md); }
 @media (max-width: 680px) {
   .hero { padding: 36px 0 48px; }
   .hero-title { font-size: 40px; }
