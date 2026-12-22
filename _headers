@@ -22,3 +22,6 @@
 
 /perfil.json
   Cache-Control: public, max-age=60
+
+/flash.json
+  Cache-Control: public, max-age=60
