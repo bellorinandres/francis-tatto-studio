@@ -1,6 +1,6 @@
 // Propaga perfil.json a los archivos que lo repiten (HTML inicial de /links/, CONFIG de script.js,
 // teléfono y TikTok de las home, enlaces wa.me de los 404). Uso: node scripts/sync-perfil.mjs [--check]
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
 const check = process.argv.includes('--check');
 const p = JSON.parse(readFileSync('perfil.json', 'utf8'));
@@ -37,8 +37,9 @@ const reglas = {
 };
 
 let desfasados = 0;
-if (urls.instagram) for (const f of ['index.html', 'es/index.html'])
-  reglas[f].push([/https:\/\/www\.instagram\.com\/[\w.]+/g, urls.instagram]);
+const paginas = readdirSync('.', { recursive: true }).filter((f) => f.endsWith('.html') && !f.startsWith('node_modules'));
+if (urls.instagram) for (const f of paginas)
+  (reglas[f] ??= []).push([/https:\/\/www\.instagram\.com\/[\w.]+/g, urls.instagram]);
 
 for (const [file, subs] of Object.entries(reglas)) {
   const antes = readFileSync(file, 'utf8');
