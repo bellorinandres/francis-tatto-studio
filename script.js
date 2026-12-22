@@ -209,9 +209,9 @@
   if (!base) return;
   document.querySelectorAll('.style-link').forEach((a) => {
     const style = a.dataset.style;
-    a.href = base.href.split('?')[0] + '?text=' + encodeURIComponent(es
+    a.href = base.href.split('?')[0] + '?text=' + encodeURIComponent(a.dataset.msg || (es
       ? `¡Hola, Francis! Vi la web y quiero un tatuaje en estilo ${style}.`
-      : `Oi, Francis! Vi o site e quero uma tatuagem no estilo ${style}.`);
+      : `Oi, Francis! Vi o site e quero uma tatuagem no estilo ${style}.`));
     a.addEventListener('click', () => {
       if (typeof gtag === 'function') gtag('event', 'whatsapp_click', { link_location: 'estilo_' + style, language: es ? 'es' : 'pt' });
     });
@@ -420,4 +420,15 @@
       list.replaceChildren(...nuevos);
     }
   }).catch(() => {}); // si falla, queda el botón de WhatsApp del HTML
+})();
+
+// Flash Day: cuenta regresiva hasta la publicación (4/1/2027, hora de Brasil); pasada la fecha se oculta
+(() => {
+  const el = document.querySelector('[data-flash-date]');
+  if (!el) return;
+  const es = document.documentElement.lang.toLowerCase().startsWith('es');
+  const d = Math.ceil((Date.parse(el.dataset.flashDate) - Date.now()) / 864e5);
+  if (d <= 0) return;
+  el.textContent = es ? (d === 1 ? 'Falta 1 día' : `Faltan ${d} días`) : (d === 1 ? 'Falta 1 dia' : `Faltam ${d} dias`);
+  el.hidden = false;
 })();
