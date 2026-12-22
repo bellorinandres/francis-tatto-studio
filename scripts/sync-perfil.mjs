@@ -37,6 +37,9 @@ const reglas = {
 };
 
 let desfasados = 0;
+if (urls.instagram) for (const f of ['index.html', 'es/index.html'])
+  reglas[f].push([/https:\/\/www\.instagram\.com\/[\w.]+/g, urls.instagram]);
+
 for (const [file, subs] of Object.entries(reglas)) {
   const antes = readFileSync(file, 'utf8');
   const despues = subs.reduce((s, [re, rep]) => s.replace(re, rep), antes);
