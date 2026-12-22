@@ -65,18 +65,22 @@
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    const nome = document.getElementById('fr-nome').value.trim();
+    const quando = document.getElementById('fr-quando').value.trim();
     const ideia = document.getElementById('fr-ideia').value.trim();
     const local = document.getElementById('fr-local').value.trim();
     const tamanho = document.getElementById('fr-tam').value.trim();
     const referencia = document.getElementById('fr-ref').value.trim();
 
     const linhas = [T.greeting];
+    if (nome) linhas.push((isES ? 'Nombre' : 'Nome') + ': ' + nome);
     if (ideia) linhas.push(T.idea + ': ' + ideia);
     if (local) linhas.push(T.place + ': ' + local);
     const bairro = document.getElementById('fr-bairro')?.value;
     if (bairro) linhas.push((isES ? 'Barrio' : 'Bairro') + ': ' + bairro);
     if (tamanho) linhas.push(T.size + ': ' + tamanho + ' ' + T.unit);
     if (referencia) linhas.push(T.refs + ': ' + referencia);
+    if (quando) linhas.push((isES ? 'Fecha/horario preferido' : 'Data/horário preferido') + ': ' + quando);
     if (primeira !== null) linhas.push(T.first + ': ' + (primeira ? T.yes : T.no));
 
     const mensagem = linhas.join('\n');
@@ -87,36 +91,6 @@
 })();
 
 // Título del hero que se escribe letra por letra. Las letras ya ocupan su sitio (solo opacidad): nada se mueve.
-(() => {
-  const h1 = document.querySelector('.hero-title');
-  if (!h1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
-  const walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while (walker.nextNode()) if (!walker.currentNode.parentElement.closest('svg')) nodes.push(walker.currentNode);
-  const letters = [];
-  for (const node of nodes) {
-    // sin los saltos y sangrías del HTML
-    if (!node.textContent.trim() && node.textContent.includes('\n')) continue;
-    node.replaceWith(...[...node.textContent].map((c) => {
-      const s = document.createElement('span');
-      s.textContent = c;
-      s.className = 'type-wait';
-      s.setAttribute('aria-hidden', 'true');
-      letters.push(s);
-      return s;
-    }));
-  }
-  h1.classList.add('typing');
-  let i = 0;
-  const next = () => {
-    if (i === letters.length) return h1.classList.remove('typing'); // ahora entra la ola
-    letters[i++].classList.remove('type-wait');
-    setTimeout(next, 28);
-  };
-  next();
-})();
-
 // Portafolio: ampliar la foto al tocar y botón de WhatsApp con mensaje listo
 (() => {
   const es = document.documentElement.lang.toLowerCase().startsWith('es');
@@ -143,7 +117,34 @@
   close.className = 'zoom-close';
   close.textContent = '×';
   close.setAttribute('aria-label', es ? 'Cerrar' : 'Fechar');
-  dialog.append(close, big);
+  const cap = document.createElement('p');
+  cap.className = 'zoom-cap';
+  dialog.append(close, big, cap);
+  let group = [];
+  let cur = 0;
+  const show = (i) => {
+    cur = (i + group.length) % group.length;
+    big.src = group[cur].src;
+    big.alt = group[cur].alt;
+    cap.textContent = group[cur].alt;
+  };
+  const nav = (dir, label, text) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'zoom-nav zoom-' + dir;
+    b.textContent = text;
+    b.setAttribute('aria-label', label);
+    b.addEventListener('click', (e) => { e.stopPropagation(); show(cur + (dir === 'next' ? 1 : -1)); });
+    return b;
+  };
+  const multi = !document.querySelector('.promo-grid');
+  if (multi) dialog.append(nav('prev', es ? 'Anterior' : 'Anterior', '‹'), nav('next', es ? 'Siguiente' : 'Próxima', '›'));
+  close.addEventListener('click', (e) => { e.stopPropagation(); dialog.close(); });
+  dialog.addEventListener('keydown', (e) => {
+    if (!multi || group.length < 2) return;
+    if (e.key === 'ArrowRight') show(cur + 1);
+    if (e.key === 'ArrowLeft') show(cur - 1);
+  });
   let zcta = null; // en la promo, el desenho ampliado trae su botón de reserva
   if (document.querySelector('.promo-grid')) {
     dialog.classList.add('zoom-promo');
@@ -174,8 +175,9 @@
           : `Oi, Francis! Vi a promo de lançamento (tatuagem até 5 cm por R$64) e quero o desenho nº ${n}.`);
         zcta.onclick = () => { if (typeof gtag === 'function') gtag('event', 'whatsapp_click', { link_location: 'promo_desenho', design: n, language: es ? 'es' : 'pt' }); };
       }
-      big.src = img.src;
-      big.alt = img.alt;
+      group = [...img.closest('.portfolio-grid, .designs-grid, .promo-grid')?.querySelectorAll('img') || [img]];
+      dialog.classList.toggle('single', group.length < 2);
+      show(group.indexOf(img));
       dialog.showModal();
     });
   });
@@ -207,9 +209,9 @@
   if (!base) return;
   document.querySelectorAll('.style-link').forEach((a) => {
     const style = a.dataset.style;
-    a.href = base.href.split('?')[0] + '?text=' + encodeURIComponent(es
+    a.href = base.href.split('?')[0] + '?text=' + encodeURIComponent(a.dataset.msg || (es
       ? `¡Hola, Francis! Vi la web y quiero un tatuaje en estilo ${style}.`
-      : `Oi, Francis! Vi o site e quero uma tatuagem no estilo ${style}.`);
+      : `Oi, Francis! Vi o site e quero uma tatuagem no estilo ${style}.`));
     a.addEventListener('click', () => {
       if (typeof gtag === 'function') gtag('event', 'whatsapp_click', { link_location: 'estilo_' + style, language: es ? 'es' : 'pt' });
     });
@@ -287,8 +289,23 @@
   bar.querySelector('.promo-bar-btn').addEventListener('click', () => ev('click'));
   const MS = reduced ? 0 : 700;
   // Plegar y abrir son un solo movimiento: el banner cambia de altura a la vez que crece/se encoge la barra mínima
+  const KEY = 'promo-plegada';
+  const remember = (v) => { try { v ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {} };
+  let folded = false;
+  try { folded = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (folded) { // cerrada antes: se carga ya plegada, sin animación
+    bar.style.animation = 'none';
+    bar.style.maxHeight = '0px';
+    bar.classList.add('is-folded');
+    bar.inert = true;
+    mini.style.transition = 'none';
+    mini.inert = false;
+    mini.classList.add('is-shown');
+    requestAnimationFrame(() => { mini.style.transition = ''; });
+  }
   bar.querySelector('.promo-bar-close').addEventListener('click', () => {
     ev('close');
+    remember(true);
     bar.style.maxHeight = bar.offsetHeight + 'px';
     void bar.offsetHeight; // fija el punto de partida de la transición
     bar.style.maxHeight = '0px';
@@ -300,6 +317,7 @@
   });
   mini.addEventListener('click', () => {
     ev('reopen');
+    remember(false);
     // altura natural del banner, medida sin transición
     bar.style.transition = 'none';
     bar.classList.remove('is-folded');
@@ -402,4 +420,15 @@
       list.replaceChildren(...nuevos);
     }
   }).catch(() => {}); // si falla, queda el botón de WhatsApp del HTML
+})();
+
+// Flash Day: cuenta regresiva hasta la publicación (4/1/2027, hora de Brasil); pasada la fecha se oculta
+(() => {
+  const el = document.querySelector('[data-flash-date]');
+  if (!el) return;
+  const es = document.documentElement.lang.toLowerCase().startsWith('es');
+  const d = Math.ceil((Date.parse(el.dataset.flashDate) - Date.now()) / 864e5);
+  if (d <= 0) return;
+  el.textContent = es ? (d === 1 ? 'Falta 1 día' : `Faltan ${d} días`) : (d === 1 ? 'Falta 1 dia' : `Faltam ${d} dias`);
+  el.hidden = false;
 })();

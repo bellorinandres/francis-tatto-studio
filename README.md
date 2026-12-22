@@ -1,6 +1,6 @@
 # Francis Tattoo Studio
 
-Site oficial do estúdio Francis Tattoo — tatuagens fine line, botânico e blackwork em Curitiba, Brasil.
+Site oficial do estúdio Francis Tattoo — tatuagens fine line, botânico e ornamental em Curitiba, Brasil.
 
 🔗 [francistattoo.com.br](https://francistattoo.com.br/)
 
