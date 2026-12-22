@@ -276,23 +276,20 @@
   if (form) watch.observe(form);
 })();
 
-// Banner de la promo: la X lo pliega a una barra mínima que lo vuelve a bajar; se quita pasado el 31/12/2026 (hora de Brasil)
-(() => {
-  const bar = document.getElementById('promo-bar');
-  const mini = document.getElementById('promo-mini');
-  if (!bar || !mini) return;
-  if (Date.now() >= Date.parse('2027-01-01T00:00:00-03:00')) { bar.remove(); mini.remove(); return; }
-  const lang = document.documentElement.lang.toLowerCase().startsWith('es') ? 'es' : 'pt';
-  const ev = (action) => { if (typeof gtag === 'function') gtag('event', 'promo_banner', { action, language: lang }); };
+function quedanDias(dias, lang) {
+  if (dias <= 0) return lang === 'es' ? 'último día' : 'último dia';
+  if (dias === 1) return lang === 'es' ? 'queda 1 día' : 'falta 1 dia';
+  return lang === 'es' ? `quedan ${dias} días` : `faltam ${dias} dias`;
+}
+
+// Banner plegable (promo y aviso de flash): la X lo pliega a una barra mínima que lo vuelve a abrir; se recuerda en el navegador
+function plegable(bar, mini, key, ev) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  ev('view');
-  bar.querySelector('.promo-bar-btn').addEventListener('click', () => ev('click'));
   const MS = reduced ? 0 : 700;
   // Plegar y abrir son un solo movimiento: el banner cambia de altura a la vez que crece/se encoge la barra mínima
-  const KEY = 'promo-plegada';
-  const remember = (v) => { try { v ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {} };
+  const remember = (v) => { try { v ? localStorage.setItem(key, '1') : localStorage.removeItem(key); } catch (e) {} };
   let folded = false;
-  try { folded = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  try { folded = localStorage.getItem(key) === '1'; } catch (e) {}
   if (folded) { // cerrada antes: se carga ya plegada, sin animación
     bar.style.animation = 'none';
     bar.style.maxHeight = '0px';
@@ -303,7 +300,7 @@
     mini.classList.add('is-shown');
     requestAnimationFrame(() => { mini.style.transition = ''; });
   }
-  bar.querySelector('.promo-bar-close').addEventListener('click', () => {
+  bar.querySelector('.promo-bar-close, .flash-aviso-close').addEventListener('click', () => {
     ev('close');
     remember(true);
     bar.style.maxHeight = bar.offsetHeight + 'px';
@@ -335,6 +332,27 @@
     mini.inert = true;
     setTimeout(() => { bar.style.maxHeight = ''; bar.classList.remove('is-moving'); }, MS + 50);
   });
+}
+
+// Banner de la promo: la X lo pliega a una barra mínima que lo vuelve a bajar; se quita pasado el 31/12/2026 (hora de Brasil)
+(() => {
+  const bar = document.getElementById('promo-bar');
+  const mini = document.getElementById('promo-mini');
+  if (!bar || !mini) return;
+  if (Date.now() >= Date.parse('2027-01-01T00:00:00-03:00')) { bar.remove(); mini.remove(); return; }
+  const lang = document.documentElement.lang.toLowerCase().startsWith('es') ? 'es' : 'pt';
+  const ev = (action) => { if (typeof gtag === 'function') gtag('event', 'promo_banner', { action, language: lang }); };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Días que quedan de promo (hora de Brasil); 0 = último día
+  const dias = Math.ceil((Date.parse('2027-01-01T00:00:00-03:00') - Date.now()) / 864e5) - 1;
+  const quedan = quedanDias(dias, lang);
+  const info = bar.querySelector('.promo-bar-info');
+  const short = bar.querySelector('.promo-bar-short');
+  if (info) info.append(' · ', quedan);
+  if (short) short.append(document.createElement('br'), quedan);
+  ev('view');
+  bar.querySelector('.promo-bar-btn').addEventListener('click', () => ev('click'));
+  plegable(bar, mini, 'promo-plegada', ev);
   // Al recargar el navegador restaura el scroll y el banner queda fuera de vista: se sube suave para mostrarlo
   if (!location.hash) addEventListener('load', () => setTimeout(() => {
     if (scrollY > 0) scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
@@ -349,11 +367,19 @@
   document.body.classList.add('promo-expired');
 })();
 
+// Página de la promo: cuenta regresiva junto a la validez
+(() => {
+  const info = document.querySelector('.promo-hero.promo-live .promo-hero-info');
+  const dias = Math.ceil((Date.parse('2027-01-01T00:00:00-03:00') - Date.now()) / 864e5) - 1;
+  if (info && dias >= 0) info.append(' · ', quedanDias(dias, document.documentElement.lang.toLowerCase().startsWith('es') ? 'es' : 'pt'));
+})();
+
 // Promo: el precio baja de 80 a 64 y los bloques aparecen al hacer scroll (no con movimiento reducido)
 (() => {
   const hero = document.querySelector('.promo-hero');
   if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const num = hero.querySelector('.promo-count');
+  if (!num) return; // la página de flash reutiliza .promo-hero sin precio
   const from = 80, to = 64, dur = 1100, start = performance.now() + 650;
   const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   num.textContent = from;
@@ -422,13 +448,162 @@
   }).catch(() => {}); // si falla, queda el botón de WhatsApp del HTML
 })();
 
-// Flash Day: cuenta regresiva hasta la publicación (4/1/2027, hora de Brasil); pasada la fecha se oculta
+// Flash day: aviso en todo el sitio los días previos al flash (flash.json: fecha y aviso_dias); la página /flash/ se llena desde el mismo JSON
 (() => {
-  const el = document.querySelector('[data-flash-date]');
-  if (!el) return;
   const es = document.documentElement.lang.toLowerCase().startsWith('es');
-  const d = Math.ceil((Date.parse(el.dataset.flashDate) - Date.now()) / 864e5);
-  if (d <= 0) return;
-  el.textContent = es ? (d === 1 ? 'Falta 1 día' : `Faltan ${d} días`) : (d === 1 ? 'Falta 1 dia' : `Faltam ${d} dias`);
-  el.hidden = false;
+  const L = es ? 'es' : 'pt';
+  const base = document.getElementById('whatsapp-link-float');
+  const wa = (text) => (base ? base.href.split('?')[0] : 'https://wa.me/') + '?text=' + encodeURIComponent(text);
+  const ev = (name, params) => { if (typeof gtag === 'function') gtag('event', name, { language: L, ...params }); };
+  const onFlash = !!document.getElementById('flash-grid');
+  const generic = es ? '¡Hola, Francis! Vi el flash day y quiero saber más.' : 'Oi, Francis! Vi o flash day e quero saber mais.';
+  document.querySelectorAll('[data-wa-flash]').forEach((a) => {
+    a.href = wa(a.dataset.waText || generic);
+    a.addEventListener('click', () => ev('whatsapp_click', { link_location: 'flash' }));
+  });
+
+  fetch('/flash.json').then((r) => (r.ok ? r.json() : null)).then((f) => {
+    if (!f) return;
+    const t0 = Date.parse(f.fecha + 'T00:00:00-03:00');
+    if (isNaN(t0)) return;
+    // días de calendario (hora de Brasil) hasta el flash: >0 antes, 0 el día, <0 después
+    const DAY = 864e5, BR = 3 * 36e5;
+    const dias = Math.floor((t0 - BR) / DAY) - Math.floor((Date.now() - BR) / DAY);
+    const [, mm, dd] = f.fecha.split('-');
+    const fecha = dd + '/' + mm;
+    const tema = f.tema[L];
+    const hoy = new Date(Date.now() - BR).toISOString().slice(0, 7);
+    const estadoFlash = dias > 0 ? 'antes' : (hoy === f.fecha.slice(0, 7) ? 'activo' : 'pasado');
+    const poner = (nombre, texto) => document.querySelectorAll(`[data-flash="${nombre}"]`).forEach((n) => { n.textContent = texto; });
+    const pronto = es ? 'La fecha del próximo flash day sale pronto.' : 'A data do próximo flash day sai em breve.';
+    // recuadro de las home: el HTML trae el texto previo a la fecha
+    if (estadoFlash === 'antes') {
+      poner('home-kicker', `${es ? 'Próxima promoción' : 'Próxima promoção'} · ${fecha}`);
+    } else if (estadoFlash === 'activo') {
+      poner('home-kicker', es ? 'Este mes' : 'Este mês');
+      poner('home-lead', es ? 'La agenda del mes está abierta. Cada diseño se tatúa una sola vez.' : 'A agenda do mês está aberta. Cada desenho é tatuado uma só vez.');
+    } else {
+      poner('home-kicker', es ? 'Muy pronto' : 'Em breve');
+      poner('home-title', 'Flash Day');
+      poner('home-lead', pronto);
+    }
+    const cuando = dias > 1 ? (es ? `faltan ${dias} días` : `faltam ${dias} dias`)
+      : dias === 1 ? (es ? 'es mañana' : 'é amanhã') : (es ? 'es hoy' : 'é hoje');
+
+    // Aviso previo en todo el sitio. Estilo según flash.json ("aviso_estilo" y, hasta 680px, "aviso_estilo_movil": barra | tarjeta | pastilla).
+    const estilos = ['barra', 'tarjeta', 'pastilla'];
+    const enVentana = dias >= 0 && dias <= (f.aviso_dias ?? 5);
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    const elegido = matchMedia('(max-width: 680px)').matches ? (f.aviso_estilo_movil ?? f.aviso_estilo) : f.aviso_estilo;
+    const estilo = estilos.includes(elegido) ? elegido : 'barra';
+
+    const mostrarAviso = () => {
+      const nav = document.querySelector('.page > .nav');
+      const href = es ? '/es/flash/' : '/flash/';
+      const verTxt = es ? 'Ver el flash →' : 'Ver o flash →';
+      const diaTxt = `${es ? 'día' : 'dia'} ${fecha}` + (enVentana ? ` · ${cuando}` : '');
+      const bar = el('div', 'flash-aviso flash-aviso--' + estilo);
+      bar.setAttribute('role', 'region');
+      bar.setAttribute('aria-label', 'Flash day');
+      const link = el('a', estilo === 'tarjeta' ? 'btn btn-primary' : 'flash-aviso-link', verTxt);
+      link.href = href;
+      link.addEventListener('click', () => ev('flash_aviso', { action: 'click', style: estilo }));
+      if (estilo === 'tarjeta') {
+        const texto = el('div', 'flash-aviso-text');
+        texto.append(el('p', 'flash-aviso-kicker', 'Flash day'), el('p', 'flash-aviso-title', tema), el('p', 'flash-aviso-when', diaTxt));
+        bar.append(el('div', 'flash-aviso-stamp', '1/1'), texto, link);
+      } else if (estilo === 'pastilla') {
+        link.textContent = `Flash day · ${fecha} · ver →`;
+        bar.append(link);
+      } else {
+        const p = el('p', '', `Flash day · ${tema} · ${diaTxt} `);
+        p.append(link);
+        bar.append(p);
+      }
+      const x = el('button', 'flash-aviso-close', '×');
+      x.type = 'button';
+      x.setAttribute('aria-label', es ? 'Cerrar aviso' : 'Fechar aviso');
+      if (estilo !== 'barra') x.addEventListener('click', () => { ev('flash_aviso', { action: 'close', style: estilo }); bar.remove(); });
+      bar.append(x);
+      if (estilo === 'pastilla') document.body.append(bar);
+      else if (nav) nav.before(bar);
+      else return;
+      if (estilo === 'barra') {
+        bar.classList.add('promo-bar');
+        const mini = el('button', 'promo-mini flash-mini', `Flash day · ${fecha} · ver ▾`);
+        mini.type = 'button';
+        mini.inert = true;
+        mini.setAttribute('aria-expanded', 'false');
+        bar.after(mini);
+        plegable(bar, mini, 'flash-plegada-' + f.fecha, (action) => ev('flash_aviso', { action, style: estilo }));
+      }
+      ev('flash_aviso', { action: 'view', style: estilo });
+    };
+
+    // en las home, mientras siga la barra de la promo no se apila el aviso
+    if (!onFlash && enVentana && !document.getElementById('promo-bar') && !document.body.classList.contains('promo-expired')) mostrarAviso();
+    // página de la promo cerrada: fecha del próximo flash, si aún no pasó
+    if (dias >= 0) document.querySelectorAll('[data-flash="proxima"]').forEach((n) => { n.textContent = fecha; });
+
+    if (!onFlash) return;
+    document.querySelectorAll('[data-flash="tema"]').forEach((el) => { el.textContent = tema; });
+    document.querySelectorAll('[data-flash="fecha"]').forEach((el) => { el.textContent = fecha; });
+    document.querySelectorAll('[data-flash="cuenta"]').forEach((el) => {
+      el.textContent = dias > 0 ? cuando[0].toUpperCase() + cuando.slice(1) : (dias === 0 ? (es ? 'Hoy se liberan' : 'Hoje são liberados') : '');
+    });
+    document.querySelectorAll('[data-flash="estado"]').forEach((el) => {
+      el.textContent = dias > 0
+        ? (es ? `La agenda abre el ${fecha} (${cuando}).` : `A agenda abre dia ${fecha} (${cuando}).`)
+        : (estadoFlash === 'activo' ? (es ? 'La agenda del mes está abierta.' : 'A agenda do mês está aberta.') : pronto);
+    });
+    // precio único y tamaño: solo se muestran cuando están en flash.json
+    const detalle = [f.preco && `${es ? 'Precio único' : 'Preço único'}: ${f.preco}`, f.tamanho && `${es ? 'Tamaño' : 'Tamanho'}: ${f.tamanho}`].filter(Boolean).join(' · ');
+    document.querySelectorAll('[data-flash="detalle"]').forEach((n) => { n.textContent = detalle; n.hidden = !detalle || estadoFlash === 'pasado'; });
+    const grid = document.getElementById('flash-grid');
+    const lista = f.desenhos || [];
+    if (estadoFlash === 'pasado') { // flash terminado: se ocultan los diseños viejos y no se muestra una fecha pasada
+      poner('tema', 'Flash day');
+      poner('soon-kicker', es ? 'Muy pronto' : 'Em breve');
+      document.querySelectorAll('.flash-soon-when').forEach((n) => n.remove());
+      return;
+    }
+    if (dias < 0) poner('soon-kicker', es ? 'Están por salir' : 'Saindo agora');
+    if (dias < 0) document.querySelectorAll('.flash-soon-when').forEach((n) => n.remove());
+    if (!lista.length) return;
+    document.querySelectorAll('[data-flash="vacio"]').forEach((el) => el.remove());
+    lista.forEach((d) => {
+      const n = String(d.n).padStart(2, '0');
+      const item = document.createElement('div');
+      item.className = 'flash-item' + (d.reservado ? ' is-sold' : '');
+      const fig = document.createElement('figure');
+      fig.className = 'plate plate-portfolio';
+      const img = document.createElement('img');
+      img.className = 'plate-img';
+      img.src = d.src;
+      img.width = d.w;
+      img.height = d.h;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.alt = (es ? 'Diseño flash nº ' : 'Desenho flash nº ') + n;
+      fig.append(img);
+      const num = document.createElement('p');
+      num.className = 'promo-num';
+      num.textContent = 'Nº ' + n;
+      item.append(fig, num);
+      const abierto = dias <= 0 && !d.reservado;
+      const btn = document.createElement(abierto ? 'a' : 'span');
+      btn.className = abierto ? 'btn btn-primary flash-btn' : 'flash-btn flash-btn-off';
+      if (abierto) {
+        btn.href = wa(es ? `¡Hola, Francis! Vi el flash day (${tema}) y quiero el diseño nº ${n}.` : `Oi, Francis! Vi o flash day (${tema}) e quero o desenho nº ${n}.`);
+        btn.target = '_blank';
+        btn.rel = 'noopener';
+        btn.textContent = (es ? 'Lo quiero' : 'Quero este') + ' · Nº ' + n;
+        btn.addEventListener('click', () => ev('whatsapp_click', { link_location: 'flash_desenho', design: n }));
+      } else {
+        btn.textContent = d.reservado ? (es ? 'Reservado' : 'Reservado') : (es ? `Abre el ${fecha}` : `Abre dia ${fecha}`);
+      }
+      item.append(btn);
+      grid.append(item);
+    });
+  }).catch(() => {});
 })();
