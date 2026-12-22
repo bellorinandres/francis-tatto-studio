@@ -450,11 +450,12 @@
     const cuando = dias > 1 ? (es ? `faltan ${dias} días` : `faltam ${dias} dias`)
       : dias === 1 ? (es ? 'es mañana' : 'é amanhã') : (es ? 'es hoy' : 'é hoje');
 
-    // Aviso previo en todo el sitio. Estilo según flash.json ("aviso_estilo": barra | tarjeta | pastilla).
+    // Aviso previo en todo el sitio. Estilo según flash.json ("aviso_estilo" y, hasta 680px, "aviso_estilo_movil": barra | tarjeta | pastilla).
     const estilos = ['barra', 'tarjeta', 'pastilla'];
     const enVentana = dias >= 0 && dias <= (f.aviso_dias ?? 5);
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-    const estilo = estilos.includes(f.aviso_estilo) ? f.aviso_estilo : 'barra';
+    const elegido = matchMedia('(max-width: 680px)').matches ? (f.aviso_estilo_movil ?? f.aviso_estilo) : f.aviso_estilo;
+    const estilo = estilos.includes(elegido) ? elegido : 'barra';
 
     const mostrarAviso = () => {
       const nav = document.querySelector('.page > .nav');

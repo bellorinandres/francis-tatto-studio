@@ -2,6 +2,7 @@
   "fecha": "2027-01-04",
   "aviso_dias": 5,
   "aviso_estilo": "pastilla",
+  "aviso_estilo_movil": "barra",
   "tema": {
     "pt": "Ano novo, tattoo nova",
     "es": "Año nuevo, tattoo nuevo"

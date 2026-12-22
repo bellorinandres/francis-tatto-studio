@@ -32,7 +32,7 @@ Landing page + blog bilíngue (PT/ES) focado em conversão via WhatsApp e SEO lo
 `flash.json` controla el flash del mes y el aviso previo (una sola edición por mes):
 
 - `fecha`: día del flash (`AAAA-MM-DD`, hora de Brasil). Desde `aviso_dias` días antes (por defecto 5) y hasta ese día aparece un aviso fino en todas las páginas.
-- `aviso_estilo`: `barra` (franja fina), `tarjeta` (tarjeta clara con sello 1/1) o `pastilla` (botón flotante abajo).
+- `aviso_estilo`: `barra` (franja fina), `tarjeta` (tarjeta clara con sello 1/1) o `pastilla` (botón flotante abajo). `aviso_estilo_movil` (mismos valores) manda en pantallas de hasta 680px.
 - `tema`: título en `pt` y `es`.
 - Diseño del recuadro de arriba de `/flash/`: atributo `data-estilo` de `<section class="flash-hero">` en `flash/index.html` y `es/flash/index.html` (`claro`, `oro` o `dividido`).
 - `desenhos`: lista de `{ "n": 1, "src": "/assets/flash/AAAA-MM/flash-01.webp", "w": 600, "h": 750, "reservado": false }`. Con la lista vacía la página muestra "los diseños serán liberados en la fecha prevista". Poner `reservado: true` a medida que se vendan. Antes de la fecha los botones dicen "Abre el dd/mm".
