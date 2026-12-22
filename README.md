@@ -35,6 +35,7 @@ Landing page + blog bilíngue (PT/ES) focado em conversão via WhatsApp e SEO lo
 - `aviso_estilo`: `barra` (franja fina), `tarjeta` (tarjeta clara con sello 1/1) o `pastilla` (botón flotante abajo). `aviso_estilo_movil` (mismos valores) manda en pantallas de hasta 680px.
 - `tema`: título en `pt` y `es`.
 - Diseño del recuadro de arriba de `/flash/`: atributo `data-estilo` de `<section class="flash-hero">` en `flash/index.html` y `es/flash/index.html` (`claro`, `oro` o `dividido`).
+- `preco` y `tamanho`: precio único y tamaño de los diseños (texto, p. ej. `"R$ 100"` y `"até 8 cm"`); vacíos = no se muestran.
 - `desenhos`: lista de `{ "n": 1, "src": "/assets/flash/AAAA-MM/flash-01.webp", "w": 600, "h": 750, "reservado": false }`. Con la lista vacía la página muestra "los diseños serán liberados en la fecha prevista". Poner `reservado: true` a medida que se vendan. Antes de la fecha los botones dicen "Abre el dd/mm".
 - Páginas: `/flash/` y `/es/flash/`. Llevan `noindex` y no están en el sitemap hasta que haya diseños: al publicarlos, quitar el meta `robots` y añadirlas a `sitemap.xml`.
 
