@@ -451,17 +451,12 @@
       : dias === 1 ? (es ? 'es mañana' : 'é amanhã') : (es ? 'es hoy' : 'é hoje');
 
     // Aviso previo en todo el sitio. Estilo según flash.json ("aviso_estilo": barra | tarjeta | pastilla).
-    // Con ?preview en la URL aparece un selector para probar los diseños (del aviso y del recuadro de /flash/) sin esperar a la fecha.
-    const qs = new URLSearchParams(location.search);
-    const preview = qs.has('preview');
     const estilos = ['barra', 'tarjeta', 'pastilla'];
-    const heroes = ['claro', 'oro', 'dividido'];
     const enVentana = dias >= 0 && dias <= (f.aviso_dias ?? 5);
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-    const estiloInicial = estilos.includes(qs.get('aviso')) ? qs.get('aviso') : (estilos.includes(f.aviso_estilo) ? f.aviso_estilo : 'barra');
+    const estilo = estilos.includes(f.aviso_estilo) ? f.aviso_estilo : 'barra';
 
-    const mostrarAviso = (estilo) => {
-      document.querySelectorAll('.flash-aviso').forEach((n) => n.remove());
+    const mostrarAviso = () => {
       const nav = document.querySelector('.page > .nav');
       const href = es ? '/es/flash/' : '/flash/';
       const verTxt = es ? 'Ver el flash →' : 'Ver o flash →';
@@ -492,42 +487,10 @@
       if (estilo === 'pastilla') document.body.append(bar);
       else if (nav) nav.before(bar);
       else return;
-      if (!preview) ev('flash_aviso', { action: 'view', style: estilo });
+      ev('flash_aviso', { action: 'view', style: estilo });
     };
 
-    if ((!onFlash && enVentana) || preview) mostrarAviso(estiloInicial);
-
-    if (preview) {
-      const hero = document.querySelector('.flash-hero');
-      const estado = { hero: hero ? hero.dataset.estilo : null, aviso: estiloInicial };
-      const box = el('aside', 'flash-preview');
-      box.setAttribute('aria-label', 'Vista previa de diseño');
-      box.append(el('p', 'flash-preview-title', 'Vista previa de diseño'));
-      const out = el('p', 'flash-preview-out');
-      const pintar = () => { out.textContent = [hero ? `recuadro: ${estado.hero}` : '', `aviso: ${estado.aviso}`].filter(Boolean).join(' · '); };
-      const grupo = (titulo, opciones, clave, aplicar) => {
-        box.append(el('p', 'flash-preview-label', titulo));
-        const fila = el('div', 'flash-preview-row');
-        opciones.forEach((o) => {
-          const b = el('button', 'flash-preview-btn', o);
-          b.type = 'button';
-          b.setAttribute('aria-pressed', String(estado[clave] === o));
-          b.addEventListener('click', () => {
-            estado[clave] = o;
-            aplicar(o);
-            fila.querySelectorAll('button').forEach((c) => c.setAttribute('aria-pressed', String(c.textContent === o)));
-            pintar();
-          });
-          fila.append(b);
-        });
-        box.append(fila);
-      };
-      if (hero) grupo('Recuadro de arriba', heroes, 'hero', (v) => hero.setAttribute('data-estilo', v));
-      grupo('Aviso de 5 días', estilos, 'aviso', mostrarAviso);
-      pintar();
-      box.append(out);
-      document.body.append(box);
-    }
+    if (!onFlash && enVentana) mostrarAviso();
 
     if (!onFlash) return;
     document.querySelectorAll('[data-flash="tema"]').forEach((el) => { el.textContent = tema; });

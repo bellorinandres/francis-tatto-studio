@@ -845,17 +845,6 @@ html { scroll-padding-top: 66px; scrollbar-width: thin; scrollbar-color: var(--c
   .flash-hero[data-estilo="dividido"] .flash-stamp span { font-size: 36px; }
 }
 
-/* Selector de vista previa (solo con ?preview en la URL) */
-.flash-preview { position: fixed; right: 16px; top: 120px; z-index: 60; width: 232px; padding: 14px; border: 1.5px solid var(--color-text); border-radius: var(--radius-lg); background: var(--color-bg); box-shadow: 4px 4px 0 var(--color-accent); font-size: 14px; }
-.flash-preview p { margin: 0; }
-.flash-preview-title { font-family: var(--font-heading); font-weight: 600; font-size: 20px; }
-.flash-preview-label { margin-top: 12px !important; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-accent-text); }
-.flash-preview-row { display: flex; gap: 6px; margin-top: 6px; }
-.flash-preview-btn { flex: 1; min-height: 36px; padding: 0 4px; border: 1px solid var(--color-text); border-radius: var(--radius-md); background: none; color: var(--color-text); font: inherit; font-size: 13px; cursor: pointer; }
-.flash-preview-btn[aria-pressed="true"] { background: var(--color-text); color: var(--color-bg); }
-.flash-preview-btn:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 2px; }
-.flash-preview-out { margin-top: 12px !important; padding-top: 10px; border-top: 1px dashed var(--color-neutral-300, #c9c9c9); font-size: 13px; }
-@media (max-width: 640px) { .flash-preview { top: auto; bottom: 150px; right: 8px; width: 200px; } }
 
 /* Flash day en la home: recuadro más compacto y sin doble margen */
 #flash-day { padding-block: var(--space-6, 32px); }
