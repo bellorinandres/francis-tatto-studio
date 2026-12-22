@@ -856,3 +856,9 @@ html { scroll-padding-top: 66px; scrollbar-width: thin; scrollbar-color: var(--c
 .flash-preview-btn:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 2px; }
 .flash-preview-out { margin-top: 12px !important; padding-top: 10px; border-top: 1px dashed var(--color-neutral-300, #c9c9c9); font-size: 13px; }
 @media (max-width: 640px) { .flash-preview { top: auto; bottom: 150px; right: 8px; width: 200px; } }
+
+/* Flash day en la home: recuadro más compacto y sin doble margen */
+#flash-day { padding-block: var(--space-6, 32px); }
+#flash-day .flash-hero { margin: 0; padding: 32px 36px; }
+#flash-day .flash-title { font-size: clamp(30px, 5vw, 44px); }
+@media (max-width: 640px) { #flash-day .flash-hero { padding: 24px 20px; } }
