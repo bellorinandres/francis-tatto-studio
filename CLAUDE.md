@@ -17,7 +17,7 @@ Sitio estático del estudio de tatuajes de Francis en Curitiba (francistattoo.co
 
 ## Restricciones
 - `_headers` define una Content-Security-Policy estricta (`style-src 'self'`, `script-src` solo propio y Google Tag Manager). No usar estilos ni scripts en línea: van en `styles.css` y `script.js`. Un origen externo nuevo exige actualizar la política en `_headers`.
-- Los archivos de `assets/` se sirven con caché inmutable de un año: para reemplazar una imagen, usar un nombre de archivo nuevo.
+- `assets/fonts/` y `assets/trabalho-*` se sirven con caché inmutable de un año: para reemplazar uno, usar un nombre de archivo nuevo.
 
 ## Detalles visuales
 

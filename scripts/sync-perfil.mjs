@@ -28,6 +28,8 @@ const reglas = {
   'script.js': [[/whatsapp: '\d+'/, `whatsapp: '${wa}'`], [/tiktok: '@[^']+'/, `tiktok: '@${tt}'`]],
   'index.html': [[/"telephone": "\+\d+"/, `"telephone": "+${wa}"`], [/tiktok\.com\/@[\w.]+/g, `tiktok.com/@${tt}`], [/>\d{2} \d{4,5}-\d{4}</g, `>${visible}<`]],
   'es/index.html': [[/"telephone": "\+\d+"/, `"telephone": "+${wa}"`], [/tiktok\.com\/@[\w.]+/g, `tiktok.com/@${tt}`], [/>\d{2} \d{4,5}-\d{4}</g, `>${visible}<`]],
+  'privacidade/index.html': [[/wa\.me\/\d+/g, `wa.me/${wa}`], [/\(\d{2}\) \d{4,5}-\d{4}/g, visible.replace(/^(\d{2})/, '($1)')]],
+  'es/privacidad/index.html': [[/wa\.me\/\d+/g, `wa.me/${wa}`], [/\(\d{2}\) \d{4,5}-\d{4}/g, visible.replace(/^(\d{2})/, '($1)')]],
   '404.html': [[/wa\.me\/\d+/g, `wa.me/${wa}`]],
   'es/404.html': [[/wa\.me\/\d+/g, `wa.me/${wa}`]],
   'links/index.html': [
