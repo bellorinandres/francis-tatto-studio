@@ -48,23 +48,28 @@
   },
   "areaServed": [
     { "@type": "City", "name": "Curitiba" },
-    { "@type": "Place", "name": "Batel, Curitiba" },
     { "@type": "Place", "name": "Água Verde, Curitiba" },
+    { "@type": "Place", "name": "Batel, Curitiba" },
     { "@type": "Place", "name": "Bigorrilho, Curitiba" },
+    { "@type": "Place", "name": "Bom Retiro, Curitiba" },
+    { "@type": "Place", "name": "Butiatuvinha, Curitiba" },
+    { "@type": "Place", "name": "Campina do Siqueira, Curitiba" },
+    { "@type": "Place", "name": "Campo Comprido, Curitiba" },
+    { "@type": "Place", "name": "Cascatinha, Curitiba" },
     { "@type": "Place", "name": "Centro, Curitiba" },
-    { "@type": "Place", "name": "Cabral, Curitiba" },
-    { "@type": "Place", "name": "Juvevê, Curitiba" },
-    { "@type": "Place", "name": "Ahú, Curitiba" },
-    { "@type": "Place", "name": "Alto da Glória, Curitiba" },
-    { "@type": "Place", "name": "Rebouças, Curitiba" },
+    { "@type": "Place", "name": "Fazendinha, Curitiba" },
+    { "@type": "Place", "name": "Lamenha Pequena, Curitiba" },
     { "@type": "Place", "name": "Mercês, Curitiba" },
-    { "@type": "Place", "name": "Champagnat, Curitiba" },
-    { "@type": "Place", "name": "Cristo Rei, Curitiba" },
-    { "@type": "Place", "name": "Jardim Botânico, Curitiba" },
-    { "@type": "Place", "name": "Portão, Curitiba" },
-    { "@type": "Place", "name": "Bacacheri, Curitiba" },
-    { "@type": "Place", "name": "Boa Vista, Curitiba" },
-    { "@type": "Place", "name": "Santa Felicidade, Curitiba" }
+    { "@type": "Place", "name": "Mossunguê, Curitiba" },
+    { "@type": "Place", "name": "Orleans, Curitiba" },
+    { "@type": "Place", "name": "Pilarzinho, Curitiba" },
+    { "@type": "Place", "name": "Riviera, Curitiba" },
+    { "@type": "Place", "name": "Santa Felicidade, Curitiba" },
+    { "@type": "Place", "name": "Santo Inácio, Curitiba" },
+    { "@type": "Place", "name": "São Braz, Curitiba" },
+    { "@type": "Place", "name": "São Francisco, Curitiba" },
+    { "@type": "Place", "name": "São João, Curitiba" },
+    { "@type": "Place", "name": "Vista Alegre, Curitiba" }
   ],
   "knowsAbout": ["Tatuaje fine line", "Tatuaje de línea fina", "Tatuaje ornamental", "Tatuaje botánico"],
   "sameAs": [
@@ -155,9 +160,8 @@
       <a href="/es/" aria-current="page">ES</a>
     </span>
     <a class="btn btn-primary" href="#agenda">Reservar</a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Abrir menú">
-    <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span></label>
-    <div class="nav-links">
+    <button type="button" id="nav-toggle" class="nav-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+    <div class="nav-links" id="nav-links">
       <a href="#portfolio">Portafolio</a>
       <a href="#estilos">Estilos</a>
       <a href="#sobre">Sobre mí</a>
@@ -425,8 +429,8 @@
             <input class="input" id="fr-ref" type="text" placeholder="Link de Pinterest o una descripción">
           </div>
           <div class="field">
-            <label>¿Es tu primer tatuaje?</label>
-            <div class="seg">
+            <label id="fr-primeira-label">¿Es tu primer tatuaje?</label>
+            <div class="seg" role="group" aria-labelledby="fr-primeira-label">
               <button type="button" class="seg-opt" id="fr-primeira-sim" aria-pressed="false">Sí</button>
               <button type="button" class="seg-opt" id="fr-primeira-nao" aria-pressed="false">No</button>
             </div>

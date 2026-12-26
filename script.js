@@ -38,12 +38,13 @@
   });
 
   const navToggle = document.getElementById('nav-toggle');
-  document.querySelectorAll('.nav-links a').forEach((el) => {
-    el.addEventListener('click', () => { if (navToggle) navToggle.checked = false; });
-  });
+  const abrirMenu = (open) => navToggle?.setAttribute('aria-expanded', String(open));
+  const menuAbierto = () => navToggle?.getAttribute('aria-expanded') === 'true';
+  navToggle?.addEventListener('click', () => abrirMenu(!menuAbierto()));
+  document.querySelectorAll('.nav-links a').forEach((el) => el.addEventListener('click', () => abrirMenu(false)));
   // Escape cierra el menú móvil y devuelve el foco al botón
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && navToggle && navToggle.checked) { navToggle.checked = false; navToggle.focus(); }
+    if (e.key === 'Escape' && menuAbierto()) { abrirMenu(false); navToggle.focus(); }
   });
 
   const form = document.getElementById('agenda-form');
@@ -300,7 +301,10 @@ function plegable(bar, mini, key, ev) {
     mini.classList.add('is-shown');
     requestAnimationFrame(() => { mini.style.transition = ''; });
   }
+  let timer;
   bar.querySelector('.promo-bar-close, .flash-aviso-close').addEventListener('click', () => {
+    clearTimeout(timer);
+    bar.classList.remove('is-moving');
     ev('close');
     remember(true);
     bar.style.maxHeight = bar.offsetHeight + 'px';
@@ -330,7 +334,7 @@ function plegable(bar, mini, key, ev) {
     bar.inert = false;
     mini.classList.remove('is-shown');
     mini.inert = true;
-    setTimeout(() => { bar.style.maxHeight = ''; bar.classList.remove('is-moving'); }, MS + 50);
+    timer = setTimeout(() => { bar.style.maxHeight = ''; bar.classList.remove('is-moving'); }, MS + 50);
   });
 }
 
@@ -415,6 +419,8 @@ function plegable(bar, mini, key, ev) {
     document.getElementById('links-foot').textContent = 'Francis · Tatuaje a domicilio · Curitiba';
     document.getElementById('links-back').textContent = 'Volver al sitio';
     document.getElementById('links-back').href = '/es/';
+    document.getElementById('links-privacy').textContent = 'Privacidad';
+    document.getElementById('links-privacy').href = '/es/privacidad/';
     list.firstElementChild.textContent = 'Reservar por WhatsApp'; // el resto lo rehace el JSON
   }
   fetch('/perfil.json').then((r) => r.json()).then((p) => {

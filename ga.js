@@ -2,7 +2,9 @@
 (() => {
   const ID = 'G-B3Q290DFT1';
   const KEY = 'consent-analytics';
-  const es = document.documentElement.lang.toLowerCase().startsWith('es');
+  // /links/ es una sola página para los dos idiomas: ahí manda el navegador, igual que en script.js
+  const idioma = location.pathname.startsWith('/links') ? navigator.languages?.[0] || navigator.language || 'pt' : document.documentElement.lang;
+  const es = idioma.toLowerCase().startsWith('es');
   const T = es
     ? { text: 'Usamos cookies de Google Analytics para saber cómo se usa la web. Solo se activan si aceptas.', more: 'Política de privacidad', url: '/es/privacidad/', yes: 'Aceptar', no: 'Rechazar', label: 'Aviso de cookies' }
     : { text: 'Usamos cookies do Google Analytics para entender como o site é usado. Elas só são ativadas se você aceitar.', more: 'Política de privacidade', url: '/privacidade/', yes: 'Aceitar', no: 'Recusar', label: 'Aviso de cookies' };
